@@ -938,6 +938,7 @@
 
     body:not(.view-is-portfolio) .portfolio-bg-year,
     body.is-project-page .portfolio-bg-year,
+    body.view-is-lab .portfolio-bg-year,
     body.view-is-about .portfolio-bg-year,
     body.view-is-contact .portfolio-bg-year {
       display: none !important;
@@ -1290,6 +1291,7 @@
 
     body:not(.view-is-portfolio) .project-hover-desc,
     body.is-project-page .project-hover-desc,
+    body.view-is-lab .project-hover-desc,
     body.view-is-about .project-hover-desc,
     body.view-is-contact .project-hover-desc,
     body.drawer-is-open .project-hover-desc,
@@ -3044,6 +3046,7 @@
        PERSISTENT BOTTOM-RIGHT MARGIN HALLMARK STAMP: LYON 2026®
        ============================================================= */
     body.view-is-contact .margin-stamp-lyon,
+    body.view-is-lab .margin-stamp-lyon,
     body.view-is-about .margin-stamp-lyon {
       display: none !important;
     }
@@ -5225,7 +5228,8 @@
       color: #0d0d11 !important;
     }
 
-    /* ABOUT & CONTACT EN MODE CLAIR */
+    /* LAB, ABOUT & CONTACT EN MODE CLAIR */
+    body.light-mode .view-panel#view-lab *,
     body.light-mode .view-panel#view-about *,
     body.light-mode .view-panel#view-contact * {
       color: #0d0d11 !important;
@@ -5326,6 +5330,10 @@
 
     .tonaj-home-link.link-work {
       left: 20.898%;
+    }
+
+    .tonaj-home-link.link-lab {
+      left: 38.82%;
     }
 
     .tonaj-home-link.link-about {
@@ -5543,8 +5551,8 @@
 
     /* ==========================================================================
        MISE EN PAGE DE LA PAGE PORTFOLIO / « WORK » (#view-portfolio)
-       Bande horizontale pleine largeur (4 vignettes visibles), grand titre WORK,
-       navigation supérieure TONAJ / WORK / ABOUT / CONTACT et pied FR/EN — LYON
+       Grille horizontale 6 colonnes (photo normale vs overlay illustration aléatoire 3/6),
+       grand titre WORK en bas à gauche, pied FR/EN — LYON
        ========================================================================== */
     #hero-banner,
     #sticky-roulette-dropdown {
@@ -5569,7 +5577,8 @@
     body.view-is-portfolio:not(.is-project-page) .project-hover-desc,
     body.view-is-portfolio:not(.is-project-page) #projects-drawer,
     body.view-is-portfolio:not(.is-project-page) #drawer-overlay,
-    body.view-is-portfolio:not(.is-project-page) .portfolio-mobile-desc {
+    body.view-is-portfolio:not(.is-project-page) .portfolio-mobile-desc,
+    body.view-is-portfolio:not(.is-project-page) .tonaj-work-active-desc {
       display: none !important;
     }
 
@@ -5603,76 +5612,243 @@
     }
 
     #view-portfolio .portfolio-section {
-      --carousel-stage-w: min(49.8vw, calc(28.5vh * 501 / 166));
-      --carousel-card-size: calc(var(--carousel-stage-w) * 166 / 501);
       position: absolute !important;
-      top: 50% !important;
-      left: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      width: var(--carousel-stage-w) !important;
-      height: var(--carousel-card-size) !important;
+      top: 28.8vh !important;
+      left: 0 !important;
+      right: 0 !important;
+      transform: none !important;
+      width: 100% !important;
+      height: auto !important;
       margin: 0 !important;
-      padding: 0 !important;
+      padding: 0 clamp(24px, 4.4vw, 68px) !important;
+      box-sizing: border-box !important;
       display: block !important;
       overflow: visible !important;
+      z-index: 8;
     }
 
     #view-portfolio .portfolio-mosaic-container {
       position: relative !important;
       width: 100% !important;
       max-width: none !important;
-      height: 100% !important;
-      margin: 0 auto !important;
+      height: auto !important;
+      margin: 0 !important;
       padding: 0 !important;
       overflow: visible !important;
     }
 
     #view-portfolio .frames-grid {
       position: relative !important;
-      display: block !important;
+      display: grid !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      column-gap: clamp(16px, 3.45vw, 52px) !important;
+      row-gap: clamp(18px, 3vh, 32px) !important;
+      align-items: start !important;
       width: 100% !important;
       max-width: none !important;
-      height: 100% !important;
-      margin: 0 auto !important;
+      height: auto !important;
+      margin: 0 !important;
       padding: 0 !important;
       overflow: visible !important;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: grab;
-    }
-
-    #view-portfolio .frames-grid.is-dragging {
-      cursor: grabbing;
-    }
-
-    #view-portfolio .frames-grid::-webkit-scrollbar {
-      display: none !important;
-      width: 0 !important;
-      height: 0 !important;
+      cursor: default !important;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
 
     #view-portfolio .frames-grid .project-card,
     #view-portfolio .frames-grid .project-card:hover,
     #view-portfolio .frames-grid .project-card:focus-visible,
     #view-portfolio .frames-grid .project-card.is-active {
-      position: absolute !important;
-      left: 50% !important;
-      top: 50% !important;
-      width: var(--carousel-card-size) !important;
-      height: var(--carousel-card-size) !important;
-      max-width: unset !important;
-      min-width: unset !important;
+      position: relative !important;
+      inset: auto !important;
+      left: auto !important;
+      top: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      max-width: none !important;
+      min-width: 0 !important;
       flex: none !important;
-      aspect-ratio: 1 / 1 !important;
+      aspect-ratio: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
       margin: 0 !important;
       padding: 0 !important;
-      animation: none !important;
+      background: transparent !important;
       border: none !important;
       outline: none !important;
-      z-index: var(--carousel-z, 10) !important;
-      will-change: transform, opacity;
-      transform-origin: center center;
+      box-shadow: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      animation: none !important;
+      z-index: 1 !important;
+      cursor: pointer !important;
+      will-change: auto !important;
+    }
+
+    #view-portfolio .work-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 0 0 clamp(2px, 0.45vh, 5px) 0;
+      width: 100%;
+    }
+
+    #view-portfolio .work-card-title {
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(10px, 1.08vw, 15px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: #000000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #view-portfolio .work-card-date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(7px, 0.72vw, 9.5px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: #777777;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #view-portfolio .work-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 6;
+      overflow: hidden;
+      background: #ececee;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #view-portfolio .project-card:hover .work-card-media,
+    #view-portfolio .project-card:focus-visible .work-card-media {
+      transform: translate3d(0, -2px, 0);
+    }
+
+    #view-portfolio .work-card-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: none;
+      opacity: 1;
+      transform: scale(1);
+      transition: filter 240ms ease, opacity 240ms ease, transform 260ms ease;
+    }
+
+    #view-portfolio .work-card-wash {
+      position: absolute;
+      inset: 0;
+      background: rgba(242, 242, 244, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 240ms ease;
+    }
+
+    #view-portfolio .work-card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 240ms ease;
+    }
+
+    #view-portfolio .work-card-overlay svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    #view-portfolio .work-card-overlay img {
+      max-width: 68%;
+      max-height: 70%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* État aléatoire « illustration overlay » (3 projets sur 6) : flou plus transparent + symbole vif */
+    #view-portfolio .project-card.is-illus-mode .work-card-media {
+      background: #ececee;
+    }
+
+    #view-portfolio .project-card.is-illus-mode .work-card-photo {
+      filter: grayscale(85%) blur(2.6px) contrast(0.68) brightness(1.18);
+      opacity: 0.48;
+      transform: scale(1.04);
+    }
+
+    #view-portfolio .project-card.is-illus-mode .work-card-wash,
+    #view-portfolio .project-card.is-illus-mode .work-card-overlay {
+      opacity: 1;
+    }
+
+    /* Inversion au survol : non-flouté -> flouté + symbole / déjà flouté -> photo nette */
+    @media (hover: hover) {
+      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-media {
+        background: #ececee;
+      }
+
+      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-photo {
+        filter: grayscale(85%) blur(2.6px) contrast(0.68) brightness(1.18);
+        opacity: 0.48;
+        transform: scale(1.04);
+      }
+
+      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-wash,
+      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-overlay {
+        opacity: 1;
+      }
+
+      #view-portfolio .project-card.is-illus-mode:hover .work-card-photo {
+        filter: none;
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      #view-portfolio .project-card.is-illus-mode:hover .work-card-wash,
+      #view-portfolio .project-card.is-illus-mode:hover .work-card-overlay {
+        opacity: 0;
+      }
+    }
+
+    #view-portfolio .work-card-desc {
+      margin: clamp(8px, 1.45vh, 15px) 0 0 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(7.2px, 0.72vw, 10px);
+      font-weight: 400;
+      line-height: 1.38;
+      letter-spacing: -0.005em;
+      color: #111111;
+      text-align: left;
     }
 
     /* ==========================================================================
@@ -5697,7 +5873,7 @@
       transform: translate(-50%, -50%) scale(1.024);
     }
 
-    /* Fondu doux sur l'accueil Tonaj + roulement pur à l'arrivée sur la roulette Work */
+    /* Fondu doux sur l'accueil Tonaj vers la page Work */
     body.is-morphing-work .tonaj-home-page {
       display: block !important;
       background-color: transparent !important;
@@ -5727,80 +5903,6 @@
       z-index: 2800 !important;
     }
 
-    #view-portfolio .frames-grid .project-frame {
-      width: 100% !important;
-      height: 100% !important;
-      aspect-ratio: auto !important;
-      overflow: hidden !important;
-    }
-
-    #view-portfolio .frames-grid .frame-illustration {
-      padding: clamp(10px, 1.5vw, 20px) !important;
-    }
-
-    #view-portfolio .frames-grid .mosaic-cartouche {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      min-height: unset !important;
-      padding: clamp(6px, 1.1vh, 12px) clamp(8px, 1.1vw, 14px) !important;
-      background: rgba(255, 255, 255, 0.14) !important;
-      backdrop-filter: blur(12px) saturate(110%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
-      box-sizing: border-box;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(100%);
-      will-change: opacity, transform;
-      transition: none !important;
-    }
-
-    #view-portfolio .frames-grid .project-card.is-carousel-center .mosaic-cartouche {
-      pointer-events: auto !important;
-    }
-
-    #view-portfolio .frames-grid .project-card:not(.is-carousel-center) .mosaic-cartouche,
-    #view-portfolio .frames-grid .project-card:not(.is-carousel-center):hover .mosaic-cartouche,
-    #view-portfolio .frames-grid .project-card:not(.is-carousel-center):focus-visible .mosaic-cartouche,
-    #view-portfolio .frames-grid .project-card:not(.is-carousel-center).is-active .mosaic-cartouche {
-      pointer-events: none !important;
-    }
-
-    #view-portfolio .frames-grid .mosaic-cartouche-tag {
-      font-size: clamp(6px, 0.58vw, 8px) !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.12em !important;
-      margin-bottom: clamp(1px, 0.3vh, 3px) !important;
-      color: rgba(0, 0, 0, 0.85) !important;
-      line-height: 1.1 !important;
-    }
-
-    #view-portfolio .frames-grid .mosaic-cartouche-title {
-      font-size: clamp(10px, 1.12vw, 15px) !important;
-      font-weight: 900 !important;
-      letter-spacing: -0.02em !important;
-      line-height: 1.05 !important;
-      margin: 0 0 clamp(2px, 0.35vh, 4px) 0 !important;
-      color: #000000 !important;
-    }
-
-    #view-portfolio .frames-grid .mosaic-cartouche-meta {
-      display: flex !important;
-      align-items: center !important;
-      flex-wrap: wrap !important;
-      gap: clamp(2px, 0.3vw, 5px) !important;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-      font-size: clamp(5.5px, 0.5vw, 7.5px) !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.11em !important;
-      text-transform: uppercase !important;
-      color: rgba(0, 0, 0, 0.82) !important;
-      line-height: 1.1 !important;
-      margin: 0 !important;
-    }
-
     .tonaj-work-heading {
       position: absolute;
       left: 2.65%;
@@ -5820,56 +5922,75 @@
       z-index: 5;
     }
 
-    /* Description du projet central (en bas à droite, stable, au-dessus de LYON) */
+    /* Description active héritée (désormais gérée sous chaque vignette) */
     .tonaj-work-active-desc {
-      position: absolute;
-      right: clamp(24px, 4.8vw, 65px);
-      top: 74.5%;
-      width: clamp(220px, 22.8vw, 320px);
-      z-index: 10;
-      pointer-events: none;
-      text-align: left;
+      display: none !important;
     }
 
     .tonaj-work-active-desc-text {
       margin: 0 !important;
       padding: 0 !important;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-      font-size: clamp(10.5px, 0.92vw, 12.5px) !important;
-      font-weight: 500 !important;
-      line-height: 1.45 !important;
-      letter-spacing: -0.01em !important;
-      color: #000000 !important;
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      transition: opacity 220ms ease, transform 220ms ease;
-    }
-
-    .tonaj-work-active-desc-text.is-fading {
-      opacity: 0;
-      transform: translate3d(0, 4px, 0);
     }
 
     /* Adaptation Tablette (681px - 960px) */
     @media (max-width: 960px) and (min-width: 681px) {
-      #view-portfolio .portfolio-section {
-        --carousel-stage-w: min(78vw, calc(34vh * 501 / 166));
-        --carousel-card-size: calc(var(--carousel-stage-w) * 166 / 501);
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
+      #view-portfolio.view-panel.is-active {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
       }
 
-      .tonaj-work-active-desc {
-        top: 73.5%;
-        right: 4vw;
-        width: clamp(200px, 28vw, 300px);
+      #view-portfolio .portfolio-section {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        padding: clamp(78px, 11vh, 98px) 4vw 28px 4vw !important;
+      }
+
+      #view-portfolio .frames-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        column-gap: 3vw !important;
+        row-gap: 3vh !important;
+      }
+
+      #view-portfolio .work-card-title {
+        font-size: 12px;
+      }
+
+      #view-portfolio .work-card-date {
+        font-size: 8.5px;
+      }
+
+      #view-portfolio .work-card-desc {
+        font-size: 10px;
+        margin-top: 7px;
       }
 
       .tonaj-work-heading {
-        font-size: min(20vh, 18vw) !important;
-        top: 73.5%;
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        margin: 12px 0 0 4vw !important;
+        padding-bottom: 62px !important;
+        font-size: min(17vh, 16vw) !important;
+      }
+
+      #view-portfolio .tonaj-home-lang {
+        position: fixed !important;
+        left: 4vw !important;
+        bottom: 16px !important;
+        z-index: 30;
+      }
+
+      #view-portfolio .tonaj-home-city {
+        position: fixed !important;
+        left: auto !important;
+        right: 4vw !important;
+        bottom: 16px !important;
+        z-index: 30;
       }
     }
 
@@ -7180,6 +7301,9 @@
     /* Garantir le fond blanc pur et texte noir sur HOME, WORK, ABOUT et CONTACT sur tout navigateur (Edge, Firefox, Chrome, Safari) */
     html.is-home-page,
     html.view-is-portfolio:not(.is-project-page),
+    html.view-is-lab,
+    html:has(body.view-is-lab),
+    body.view-is-lab,
     html.view-is-about,
     html:has(body.view-is-about),
     body.view-is-about,
@@ -7202,6 +7326,7 @@
        ========================================================================== */
     @media (max-width: 900px) {
       .tonaj-home-nav,
+      .tonaj-lab-view .tonaj-home-nav,
       .tonaj-about-view .tonaj-home-nav,
       .tonaj-contact-view .tonaj-home-nav,
       .project-detail-section .proj-top-nav {
@@ -7237,7 +7362,8 @@
         left: auto !important;
         top: auto !important;
         transform: none !important;
-        font-size: clamp(12px, 3.2vw, 15px) !important;
+        font-size: clamp(11px, 3vw, 14.5px) !important;
+        white-space: nowrap !important;
       }
     }
 
@@ -7265,69 +7391,99 @@
        4. PAGE WORK / PORTFOLIO (#view-portfolio) — RESPONSIVE & CONTRÔLES UNIVERSELS
        ========================================================================== */
     #view-portfolio .frames-grid .project-card:focus-visible {
-      outline: 2.5px solid #000000 !important;
+      outline: 2px solid #000000 !important;
       outline-offset: 4px !important;
     }
 
     @media (max-width: 680px) {
+      #view-portfolio.view-panel.is-active {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #view-portfolio.view-panel.is-active::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 68px;
+        background: linear-gradient(to bottom, #ffffff 68%, rgba(255, 255, 255, 0) 100%);
+        pointer-events: none;
+        z-index: 25;
+      }
+
+      #view-portfolio.view-panel.is-active::after {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 54px;
+        background: linear-gradient(to top, #ffffff 68%, rgba(255, 255, 255, 0) 100%);
+        pointer-events: none;
+        z-index: 25;
+      }
+
+      #view-portfolio .tonaj-home-nav {
+        z-index: 30;
+      }
+
       #view-portfolio .portfolio-section {
-        --carousel-card-size: min(52vw, 210px, 29vh) !important;
-        --carousel-card-size: min(52vw, 210px, 29dvh) !important;
-        --carousel-stage-w: calc(var(--carousel-card-size) * 501 / 166) !important;
-        top: 35% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        padding: 76px 18px 28px 18px !important;
       }
 
-      #view-portfolio .frames-grid .mosaic-cartouche {
-        padding: 7px 9px !important;
+      #view-portfolio .frames-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: 14px !important;
+        row-gap: 24px !important;
       }
 
-      #view-portfolio .frames-grid .mosaic-cartouche-tag {
-        font-size: clamp(7px, 2vw, 8.5px) !important;
+      #view-portfolio .work-card-title {
+        font-size: 12px;
       }
 
-      #view-portfolio .frames-grid .mosaic-cartouche-title {
-        font-size: clamp(11px, 3.2vw, 13.5px) !important;
+      #view-portfolio .work-card-date {
+        font-size: 8.5px;
       }
 
-      #view-portfolio .frames-grid .mosaic-cartouche-meta {
-        font-size: clamp(6.5px, 1.8vw, 7.5px) !important;
-      }
-
-      .tonaj-work-active-desc {
-        position: absolute !important;
-        top: 54.5% !important;
-        bottom: auto !important;
-        left: 20px !important;
-        right: 20px !important;
-        width: auto !important;
-        max-width: 420px !important;
-      }
-
-      .tonaj-work-active-desc-text {
-        font-size: clamp(11px, 3.1vw, 12.5px) !important;
-        line-height: 1.4 !important;
+      #view-portfolio .work-card-desc {
+        font-size: 10.5px;
+        line-height: 1.38;
+        margin-top: 8px;
       }
 
       .tonaj-work-heading {
+        position: relative !important;
         top: auto !important;
-        bottom: 54px !important;
-        left: 18px !important;
+        bottom: auto !important;
+        left: auto !important;
+        margin: 8px 0 0 18px !important;
+        padding-bottom: 58px !important;
         font-size: min(12vh, 18.5vw) !important;
         font-size: min(12dvh, 18.5vw) !important;
-        line-height: 0.82 !important;
+        line-height: 0.84 !important;
       }
 
       #view-portfolio .tonaj-home-lang {
+        position: fixed !important;
         left: 20px !important;
         bottom: 16px !important;
+        z-index: 30;
       }
 
       #view-portfolio .tonaj-home-city {
+        position: fixed !important;
         left: auto !important;
         right: 20px !important;
         bottom: 16px !important;
+        z-index: 30;
       }
     }
 
@@ -7338,12 +7494,12 @@
     @media (min-width: 961px) {
       /* Adaptation écrans PC portables Windows avec mise à l'échelle 125% / 150% (~1280x620 - 1366x680) */
       @media (max-height: 740px) {
-        .tonaj-work-heading {
-          top: 71.5% !important;
-          font-size: min(19vh, 15.6vw) !important;
+        #view-portfolio .portfolio-section {
+          top: 28.5vh !important;
         }
-        .tonaj-work-active-desc {
-          top: 71.5% !important;
+        .tonaj-work-heading {
+          top: 74.5% !important;
+          font-size: min(22.5vh, 15.6vw) !important;
         }
         .tonaj-about-manifesto {
           top: 19.5vh !important;
@@ -7598,6 +7754,515 @@
         gap: 12px !important;
       }
     }
+
+    /* ==========================================================================
+       7. PAGE LAB (#view-lab) & GALERIE SUPERPOSÉE FLOUTÉE (#tonaj-lab-lightbox)
+       ========================================================================== */
+    html.view-is-lab,
+    body.view-is-lab {
+      height: 100vh !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+    }
+
+    #view-lab.tonaj-lab-view {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Barre supérieure fixe sur fond blanc pour laisser glisser la liste en dessous */
+    .tonaj-lab-view .tonaj-home-nav {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 46px;
+      background: #ffffff;
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    .tonaj-lab-view .tonaj-home-nav .tonaj-home-link {
+      pointer-events: auto;
+    }
+
+    /* Zone défilante & swipable verticale occupant tout l'écran */
+    .tonaj-lab-scroll {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      z-index: 15;
+      cursor: grab;
+    }
+
+    .tonaj-lab-scroll:active {
+      cursor: grabbing;
+    }
+
+    .tonaj-lab-scroll::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* Colonne droite alignée sur les proportions exactes de la maquette de référence */
+    .tonaj-lab-feed {
+      margin-left: 35.96%;
+      width: 60.42%;
+      padding-top: clamp(50px, 8.6vh, 84px);
+      padding-bottom: clamp(110px, 18vh, 170px);
+      box-sizing: border-box;
+    }
+
+    .tonaj-lab-year-heading {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 8.6%;
+      margin: 0 0 clamp(12px, 2.2vh, 22px) 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .tonaj-lab-year-heading--spaced {
+      margin-top: clamp(32px, 6.2vh, 58px);
+    }
+
+    .tonaj-lab-year-num {
+      font-family: "Helvetica Neue", "Arial Narrow", "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: clamp(38px, 6.4vh, 60px);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: #000000;
+      display: inline-block;
+      transform: scaleX(0.8);
+      transform-origin: right bottom;
+    }
+
+    .tonaj-lab-group-table {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    /* Rectangle projet entièrement cliquable */
+    .tonaj-lab-row {
+      display: grid;
+      grid-template-columns: 34.48% 65.52%;
+      width: 100%;
+      min-height: clamp(88px, 13.85vh, 128px);
+      background-color: #ffffff;
+      border: 1px solid #2b2b2b;
+      box-sizing: border-box;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      margin: 0;
+      color: #000000;
+      transition: background-color 180ms ease;
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tonaj-lab-row + .tonaj-lab-row {
+      margin-top: -1px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tonaj-lab-row:hover {
+        background-color: #fafafa;
+      }
+      .tonaj-lab-row:hover .tonaj-lab-thumb {
+        transform: scale(1.04);
+      }
+    }
+
+    .tonaj-lab-row:focus-visible {
+      outline: 2px solid #000000 !important;
+      outline-offset: -2px !important;
+      z-index: 2;
+    }
+
+    /* Partie gauche du rectangle : Vignette carrée + Date */
+    .tonaj-lab-cell-left {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: clamp(8px, 1vw, 16px);
+      padding: clamp(10px, 1.8vh, 16px) clamp(12px, 1.5vw, 20px);
+      border-right: 1px solid #2b2b2b;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    .tonaj-lab-thumb-wrap {
+      width: clamp(58px, 9.8vh, 88px);
+      height: clamp(58px, 9.8vh, 88px);
+      aspect-ratio: 1 / 1;
+      align-self: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f2f2f2;
+    }
+
+    .tonaj-lab-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .tonaj-lab-date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-top: 2px;
+      flex-shrink: 0;
+      min-width: clamp(32px, 3.6vw, 48px);
+    }
+
+    .tonaj-lab-date-dm {
+      font-family: "Helvetica Neue", "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: clamp(13px, 1.48vw, 19.5px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #000000;
+      display: inline-block;
+      transform: scaleX(0.84);
+      transform-origin: left top;
+    }
+
+    .tonaj-lab-date-yr {
+      font-family: "Helvetica Neue", "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: clamp(13px, 1.48vw, 19.5px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #787878 !important;
+      display: inline-block;
+      transform: scaleX(0.84);
+      transform-origin: left top;
+    }
+
+    /* Partie droite du rectangle : Titre + Catégorie à gauche, Texte justificatif à droite */
+    .tonaj-lab-cell-right {
+      display: grid;
+      grid-template-columns: minmax(0, 41%) minmax(0, 1fr);
+      column-gap: clamp(12px, 1.5vw, 22px);
+      padding: clamp(11px, 1.9vh, 17px) clamp(14px, 1.8vw, 24px) clamp(10px, 1.7vh, 15px) clamp(10px, 1.2vw, 16px);
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    .tonaj-lab-meta-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .tonaj-lab-title {
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      font-size: clamp(15px, 1.95vw, 24px);
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #000000 !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tonaj-lab-cat {
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 500;
+      font-size: clamp(7.2px, 0.7vw, 9.2px);
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #222222 !important;
+      margin-top: 8px;
+    }
+
+    .tonaj-lab-desc-col {
+      display: flex;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .tonaj-lab-desc {
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-size: clamp(7.2px, 0.68vw, 9.1px);
+      line-height: 1.38;
+      text-align: left;
+      color: #1a1a1a !important;
+      margin: 0;
+    }
+
+    /* Titre monumental 'LAB' fixe en bas à gauche */
+    .tonaj-lab-giant-title-wrapper {
+      position: fixed;
+      left: 2.5%;
+      top: 74.2%;
+      margin: 0 !important;
+      padding: 0 !important;
+      z-index: 25;
+      pointer-events: none;
+      user-select: none;
+      line-height: 0.8 !important;
+    }
+
+    .tonaj-lab-giant-title {
+      font-family: "Playfair Display", "Bodoni MT", "Didot", Georgia, "Times New Roman", serif !important;
+      font-size: min(23.1vh, 15.6vw) !important;
+      font-weight: 700 !important;
+      line-height: 0.8 !important;
+      letter-spacing: -0.02em !important;
+      color: #000000 !important;
+      text-transform: uppercase !important;
+      white-space: nowrap !important;
+      display: inline-block;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Pied de page fixe (FR / EN et LYON) */
+    .tonaj-lab-view .tonaj-home-lang {
+      position: fixed !important;
+      left: 2.734% !important;
+      bottom: clamp(14px, 3.18vh, 26px) !important;
+      z-index: 120;
+      pointer-events: auto;
+    }
+
+    .tonaj-lab-view .tonaj-home-city {
+      position: fixed !important;
+      left: auto !important;
+      right: 7.24% !important;
+      bottom: clamp(14px, 3.18vh, 26px) !important;
+      z-index: 120;
+      pointer-events: auto;
+    }
+
+    /* Overlay Galerie Photo (Photo 3 réf : fond flouté translucide + bandeau de photos nettes) */
+    .tonaj-lab-lightbox {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 3200;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+      cursor: pointer;
+    }
+
+    .tonaj-lab-lightbox.is-visible {
+      display: block;
+    }
+
+    .tonaj-lab-lightbox.is-open {
+      opacity: 1;
+    }
+
+    .tonaj-lab-gallery-strip {
+      position: absolute;
+      top: 25.08%;
+      height: 43.82%;
+      left: 2.52%;
+      right: 2.85%;
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.8vw, 34px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .tonaj-lab-gallery-strip:active {
+      cursor: grabbing;
+    }
+
+    .tonaj-lab-gallery-strip::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .tonaj-lab-gallery-img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: default;
+      background: transparent;
+      box-shadow: none;
+      filter: none !important;
+    }
+
+    /* Adaptation tablette et mobile pour LAB */
+    @media (max-width: 900px) {
+      .tonaj-lab-view .tonaj-home-nav {
+        height: 48px !important;
+        padding: 0 clamp(16px, 4.5vw, 32px) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        pointer-events: auto !important;
+        box-sizing: border-box !important;
+      }
+
+      .tonaj-lab-feed {
+        margin-left: 4.5vw;
+        width: 91vw;
+        padding-top: 66px;
+        padding-bottom: 140px;
+      }
+
+      .tonaj-lab-year-heading {
+        padding-right: 2%;
+      }
+
+      .tonaj-lab-giant-title-wrapper {
+        top: auto;
+        bottom: 44px;
+        left: 0;
+        right: 0;
+        padding: 16px 4.5vw 6px 4.5vw;
+        background: linear-gradient(to top, #ffffff 74%, rgba(255, 255, 255, 0) 100%);
+        z-index: 25;
+      }
+
+      .tonaj-lab-view::after {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 46px;
+        background: #ffffff;
+        pointer-events: none;
+        z-index: 24;
+      }
+
+      .tonaj-lab-giant-title {
+        font-size: clamp(44px, 14vw, 76px) !important;
+      }
+
+      .tonaj-lab-view .tonaj-home-lang {
+        left: 4.5vw !important;
+        bottom: 14px !important;
+      }
+
+      .tonaj-lab-view .tonaj-home-city {
+        right: 4.5vw !important;
+        bottom: 14px !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tonaj-lab-row {
+        grid-template-columns: 118px 1fr;
+        min-height: 108px;
+      }
+
+      .tonaj-lab-cell-left {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .tonaj-lab-thumb-wrap {
+        width: 54px;
+        height: 54px;
+      }
+
+      .tonaj-lab-date-dm,
+      .tonaj-lab-date-yr {
+        font-size: 13px;
+      }
+
+      .tonaj-lab-cell-right {
+        grid-template-columns: 1fr;
+        row-gap: 6px;
+        padding: 10px 12px;
+      }
+
+      .tonaj-lab-meta-col {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .tonaj-lab-title {
+        font-size: 15px;
+      }
+
+      .tonaj-lab-cat {
+        margin-top: 0;
+        font-size: 8.5px;
+      }
+
+      .tonaj-lab-desc {
+        font-size: 10px;
+        line-height: 1.38;
+      }
+
+      .tonaj-lab-gallery-strip {
+        top: 18%;
+        height: 56%;
+        left: 4vw;
+        right: 4vw;
+        gap: 14px;
+      }
+
+      .tonaj-lab-gallery-img {
+        height: auto;
+        max-height: 100%;
+        width: auto;
+        max-width: 86vw;
+        object-fit: contain;
+      }
+    }
     /* === SPEED & COMPLETE RESPONSIVE ZERO-OVERLAP OPTIMIZATION END === */
 
   </style>
@@ -7609,6 +8274,7 @@
     <nav class="tonaj-home-nav" aria-label="Navigation principale">
       <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
       <a href="#portfolio" class="tonaj-home-link link-work" data-tonaj-nav="portfolio">WORK</a>
+      <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
       <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
       <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
     </nav>
@@ -7915,6 +8581,7 @@
       <nav class="tonaj-home-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work" data-tonaj-nav="portfolio" aria-current="page">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -7922,149 +8589,95 @@
       <section class="portfolio-section">
         <div class="portfolio-mosaic-container">
           <div class="frames-grid">
-
-            <!-- FRAME 01: PROJECT-01 -->
-            <article class="project-card" id="project-01" tabindex="0" role="button" aria-label="01 — FOG CHAIR // C001 PARIS">
-              <div class="project-frame" style="background-color: rgb(255, 85, 0);">
-                <div class="frame-illustration">
-                  <svg viewBox="0 0 506 517" preserveAspectRatio="xMinYMid meet" fill="none" stroke="rgb(115, 25, 0)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 151.00 32.00 C 168.74 34.35 171.72 43.44 176.99 58.27 C 193.84 58.07 236.61 56.30 247.31 60.29 C 271.27 69.22 270.11 95.85 252.41 110.29 L 252.41 110.80 C 268.42 112.68 285.53 128.09 276.87 148.68 C 274.45 154.42 268.24 159.01 264.13 163.33 C 280.06 165.65 297.68 178.89 289.61 200.71 C 287.63 206.04 282.24 209.67 278.91 213.84 L 278.91 214.35 C 289.45 214.11 298.81 209.55 308.97 211.82 C 313.73 214.18 318.49 216.54 323.24 218.89 C 330.37 218.05 337.51 217.21 344.64 216.37 C 352.88 217.96 357.65 222.42 363.50 224.96 C 369.18 227.42 382.82 220.66 391.01 222.43 C 399.84 224.34 407.41 229.73 411.91 236.07 C 413.10 238.26 414.28 240.44 415.47 242.63 C 421.97 247.99 428.84 251.98 432.80 259.81 C 443.80 281.55 445.21 311.98 453.18 338.10 C 458.11 357.12 463.03 376.15 467.96 395.18 C 469.74 401.56 474.09 409.63 472.55 418.42 C 471.11 426.60 466.96 433.05 461.34 437.10 C 447.40 447.16 426.75 438.91 421.08 425.99 C 409.36 380.20 397.64 334.39 385.92 288.60 C 381.04 287.54 376.95 286.09 370.12 286.07 C 362.14 309.19 335.13 299.60 314.58 296.18 C 314.41 296.51 314.24 296.85 314.07 297.19 C 326.13 345.84 338.19 394.51 350.25 443.17 C 355.25 462.73 340.31 477.79 326.81 481.05 C 308.08 485.57 297.93 470.06 293.18 459.33 C 288.18 448.05 286.52 430.77 282.98 416.90 C 275.00 383.56 267.02 350.22 259.03 316.89 L 258.52 316.89 L 258.01 316.89 C 255.81 325.30 253.60 333.72 251.39 342.14 C 247.16 357.09 246.30 379.69 222.34 374.98 C 194.83 369.56 206.66 332.43 213.68 311.83 C 209.26 307.96 198.23 303.14 192.79 299.21 C 175.88 304.69 164.20 298.51 153.55 290.62 C 145.68 292.40 146.33 310.68 144.38 318.40 C 137.90 344.02 136.84 411.31 100.05 400.23 C 79.22 393.96 82.94 370.54 87.81 349.72 C 92.74 324.80 97.67 299.88 102.59 274.96 C 104.54 265.46 103.52 256.94 107.69 249.71 C 111.94 242.34 118.54 239.41 124.00 233.54 C 105.19 234.71 86.19 237.72 76.61 224.45 C 65.47 209.03 70.67 183.15 87.31 176.97 C 87.14 176.63 86.97 176.29 86.80 175.96 C 65.14 176.08 51.05 153.43 59.79 132.52 C 62.34 126.40 68.03 122.22 73.04 118.38 L 73.04 117.87 C 44.76 112.41 32.00 75.54 58.26 60.79 C 74.30 51.78 106.07 60.36 128.58 57.76 C 125.75 40.50 139.19 37.11 151.00 32.00 Z" />
-                </svg>
-                </div>
-                <!-- LISERET / CARTOUCHE AU SURVOL (EFFET DÉPOLI LUMINEUX ET PROPORTIONS MAQUETTE) -->
-                <div class="mosaic-cartouche">
-                  <div class="mosaic-cartouche-tag">01 —</div>
-                  <h3 class="mosaic-cartouche-title">* FOG CHAIR <span class="title-bullet">●</span> MODEL-<br>001 *</h3>
-                  <div class="mosaic-cartouche-meta">
-                    <span data-i18n="card1_meta">CHAISE MODÈLE 001</span>
-                    <span>*</span>
-                    <span>SAFETY ORANGE</span>
-                  </div>
+            <article class="project-card" id="project-02" data-project-id="project-02" tabindex="0" role="button" aria-label="BURMA (27/08/26)">
+              <div class="work-card-head">
+                <h2 class="work-card-title">BURMA</h2>
+                <span class="work-card-date"><span>27/08</span><span>26</span></span>
+              </div>
+              <div class="work-card-media">
+                <img class="work-card-photo" src="images/work/burma.webp" alt="BURMA — Lampe modulaire" width="500" height="600" decoding="async" loading="eager">
+                <div class="work-card-wash" aria-hidden="true"></div>
+                <div class="work-card-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 212 522" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#1c1c1e" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 165.39 34.61 L 34.62 134.73 L 32.00 137.04 L 139.87 242.01 L 139.87 423.16 L 139.85 427.33 M 71.40 484.39 L 106.85 490.19 L 178.32 484.39 L 178.32 433.37 L 140.62 426.26 L 78.83 431.41 C 78.83 431.41 72.19 431.64 71.97 437.47 C 71.75 443.30 71.40 484.39 71.40 484.39 Z M 104.82 429.95 L 99.55 418.49 C 99.55 418.49 97.13 415.08 97.13 408.62 C 97.13 402.17 97.28 399.72 98.30 395.79 C 99.33 391.86 101.82 384.44 111.03 376.87 C 120.25 369.31 129.54 361.15 129.54 361.15 C 129.54 361.15 145.93 350.13 150.83 333.33 C 155.73 316.52 155.22 300.65 151.27 286.04 C 147.32 271.42 136.71 239.38 124.71 232.40 C 112.72 225.43 77.68 191.23 71.38 186.11 C 65.09 180.99 42.52 157.01 40.08 149.76 C 37.63 142.52 35.61 136.34 45.49 131.07 C 55.36 125.80 128.94 83.83 141.27 65.88 C 141.27 65.88 161.96 45.92 164.15 41.88 C 166.33 37.85 169.91 32.00 172.70 38.66 C 175.48 45.31 175.28 67.70 175.28 67.70 L 174.49 99.56 M 180.82 109.20 C 180.82 114.02 177.89 117.93 174.28 117.93 C 170.67 117.93 167.75 114.02 167.75 109.20 C 167.75 104.38 170.67 100.47 174.28 100.47 C 177.89 100.47 180.82 104.38 180.82 109.20 Z" /></svg>
                 </div>
               </div>
-              <div class="project-side-desc">
-                <p data-i18n="desc_p1">Comment réintégrer le jeu dans notre quotidien grâce au mobilier modulable ?</p>
-              </div>
+              <p class="work-card-desc" data-i18n="work_desc_p2">Inspiré du système USM Haller, ce projet transpose le principe de modularité au luminaire.</p>
             </article>
 
-            <!-- FRAME 02: PROJECT-02 -->
-            <article class="project-card" id="project-02" tabindex="0" role="button" aria-label="02 — CINÉTIQUE &amp; LUMIÈRE // STUDIO">
-              <div class="project-frame" style="background-color: rgb(213, 212, 206);">
-                <div class="frame-illustration">
-                  <svg viewBox="0 0 212 522" preserveAspectRatio="xMinYMid meet" fill="none" stroke="rgb(85, 84, 80)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 165.39 34.61 L 34.62 134.73 L 32.00 137.04 L 139.87 242.01 L 139.87 423.16 L 139.85 427.33 M 71.40 484.39 L 106.85 490.19 L 178.32 484.39 L 178.32 433.37 L 140.62 426.26 L 78.83 431.41 C 78.83 431.41 72.19 431.64 71.97 437.47 C 71.75 443.30 71.40 484.39 71.40 484.39 Z M 104.82 429.95 L 99.55 418.49 C 99.55 418.49 97.13 415.08 97.13 408.62 C 97.13 402.17 97.28 399.72 98.30 395.79 C 99.33 391.86 101.82 384.44 111.03 376.87 C 120.25 369.31 129.54 361.15 129.54 361.15 C 129.54 361.15 145.93 350.13 150.83 333.33 C 155.73 316.52 155.22 300.65 151.27 286.04 C 147.32 271.42 136.71 239.38 124.71 232.40 C 112.72 225.43 77.68 191.23 71.38 186.11 C 65.09 180.99 42.52 157.01 40.08 149.76 C 37.63 142.52 35.61 136.34 45.49 131.07 C 55.36 125.80 128.94 83.83 141.27 65.88 C 141.27 65.88 161.96 45.92 164.15 41.88 C 166.33 37.85 169.91 32.00 172.70 38.66 C 175.48 45.31 175.28 67.70 175.28 67.70 L 174.49 99.56 M 180.82 109.20 C 180.82 114.02 177.89 117.93 174.28 117.93 C 170.67 117.93 167.75 114.02 167.75 109.20 C 167.75 104.38 170.67 100.47 174.28 100.47 C 177.89 100.47 180.82 104.38 180.82 109.20 Z" />
-                  </svg>
-                </div>
-                <!-- LISERET / CARTOUCHE AU SURVOL (PUR FLOU SANS COULEUR OPAQUE) -->
-                <div class="mosaic-cartouche">
-                  <div class="mosaic-cartouche-tag" data-i18n="card2_tag">02 —</div>
-                  <h3 class="mosaic-cartouche-title" data-i18n="card2_title">* LAMPE BURMA *</h3>
-                  <div class="mosaic-cartouche-meta">
-                    <span data-i18n="card2_meta">ROTULES GÉOMÉTRIQUES &amp; SOCLE BÉTON</span>
-                    <span>*</span>
-                    <span>CREAM COLOR</span>
-                  </div>
+            <article class="project-card" id="project-05" data-project-id="project-05" tabindex="0" role="button" aria-label="DAA-DAA (16/06/26)">
+              <div class="work-card-head">
+                <h2 class="work-card-title">DAA-DAA</h2>
+                <span class="work-card-date"><span>16/06</span><span>26</span></span>
+              </div>
+              <div class="work-card-media">
+                <img class="work-card-photo" src="images/work/daadaa.webp" alt="DAA-DAA — Enceinte" width="500" height="600" decoding="async" loading="eager">
+                <div class="work-card-wash" aria-hidden="true"></div>
+                <div class="work-card-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 490 526" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#003cff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 275.69 94.02 C 347.60 92.58 402.78 77.44 432.50 128.92 C 439.57 141.16 443.14 161.03 438.86 177.78 C 424.12 235.44 364.60 243.39 300.06 252.56 L 300.06 253.56 C 347.76 253.77 397.09 258.56 427.21 275.50 C 433.91 310.73 440.63 345.96 447.34 381.19 C 451.08 397.25 458.01 416.88 453.69 434.04 C 418.01 459.32 365.74 415.55 332.90 415.09 C 333.63 440.16 341.09 469.20 335.02 492.87 C 327.96 493.53 320.89 494.20 313.83 494.86 C 304.06 482.24 293.95 469.01 285.22 454.98 C 273.89 436.77 266.46 410.72 249.19 398.14 C 237.89 405.12 226.59 412.10 215.29 419.08 C 206.11 419.41 196.92 419.75 187.74 420.08 C 165.14 430.38 142.53 440.69 119.93 450.99 C 100.54 458.94 77.68 473.30 49.99 466.94 C 32.00 445.20 57.69 359.46 64.83 329.34 C 67.54 317.91 66.56 293.37 75.42 287.46 C 77.19 287.13 78.96 286.80 80.72 286.47 C 84.54 255.03 189.70 253.22 232.24 253.56 L 232.24 245.58 C 227.30 241.60 222.35 237.61 217.41 233.62 C 200.24 238.58 137.11 253.05 117.81 249.57 C 77.21 242.26 40.93 196.92 56.35 144.88 C 74.56 83.41 150.41 86.35 231.18 87.04 C 230.03 64.28 231.69 32.00 256.61 39.18 C 278.99 42.24 276.55 70.09 275.69 94.02 Z" /></svg>
                 </div>
               </div>
-              <div class="project-side-desc">
-                <p data-i18n="card2_desc">Lampe articulée à rotules géométriques et contrepoids béton.</p>
-              </div>
+              <p class="work-card-desc" data-i18n="work_desc_p5">Née du brief silence, DADA DAA prend le contre-pied du sujet en proposant une enceinte. Le projet explore notre perception du silence.</p>
             </article>
 
-            <!-- FRAME 03: PROJECT-03 -->
-            <article class="project-card" id="project-03" tabindex="0" role="button" aria-label="03 — ASSISE ÉPHÉMÈRE // ÉCO-CONCEPTION">
-              <div class="project-frame" style="background-color: rgb(174, 120, 210);">
-                <div class="frame-illustration">
-                  <img src="symbole/nouveau-symbolekompress.webp" alt="KOMPRESS" width="650" height="1140" decoding="async" loading="eager">
-                </div>
-                <!-- LISERET / CARTOUCHE AU SURVOL (PUR FLOU SANS COULEUR OPAQUE) -->
-                <div class="mosaic-cartouche">
-                  <div class="mosaic-cartouche-tag" data-i18n="card3_tag">03 —</div>
-                  <h3 class="mosaic-cartouche-title" data-i18n="card3_title">* KOMPRESS *</h3>
-                  <div class="mosaic-cartouche-meta">
-                    <span data-i18n="card3_meta">TERRE, CHANVRE &amp; PAILLE COMPRESSÉS</span>
-                    <span>*</span>
-                    <span>LAVENDER FLORAL</span>
-                  </div>
+            <article class="project-card" id="project-04" data-project-id="project-04" tabindex="0" role="button" aria-label="SATSU (23/09/26)">
+              <div class="work-card-head">
+                <h2 class="work-card-title">SATSU</h2>
+                <span class="work-card-date"><span>23/09</span><span>26</span></span>
+              </div>
+              <div class="work-card-media">
+                <img class="work-card-photo" src="images/work/satsu.webp" alt="SATSU — Chaise en réemploi" width="500" height="600" decoding="async" loading="eager">
+                <div class="work-card-wash" aria-hidden="true"></div>
+                <div class="work-card-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#ff0022" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 32.07 32.00 L 32.00 64.75 L 331.06 145.27 C 331.06 145.27 337.31 147.64 337.53 153.44 C 337.75 159.23 337.53 189.94 337.53 189.94 L 58.32 474.28 C 56.29 476.35 55.08 479.15 55.25 482.04 C 55.41 484.75 56.65 487.49 60.96 487.60 C 69.59 487.81 87.25 487.60 87.25 487.60 C 87.25 487.60 88.92 487.34 91.97 484.36 C 95.02 481.39 323.86 248.32 323.86 248.32 C 323.86 248.32 333.52 239.44 337.39 252.61 C 341.26 265.77 337.63 482.26 337.63 482.26 C 337.63 482.26 337.64 488.57 343.44 488.57 L 362.58 488.57 C 362.58 488.57 368.78 487.36 368.78 481.45 C 368.78 475.55 368.45 121.48 368.45 121.48 C 368.45 121.48 368.82 116.28 362.12 114.44 C 355.43 112.61 32.07 32.00 32.07 32.00 Z M 359.90 221.84 C 359.90 225.03 357.30 227.62 354.09 227.62 C 350.88 227.62 348.27 225.03 348.27 221.84 C 348.27 218.64 350.88 216.05 354.09 216.05 C 357.30 216.05 359.90 218.64 359.90 221.84 Z M 39.60 48.38 C 39.69 58.71 42.19 157.46 125.01 216.05 C 190.94 262.69 281.15 265.05 354.09 221.84" /></svg>
                 </div>
               </div>
-              <div class="project-side-desc">
-                <p data-i18n="card3_desc">Mobilier événementiel 100 % naturel en terre, chanvre et paille compressés sur site. Conçu pour disparaître sans trace.</p>
-              </div>
+              <p class="work-card-desc" data-i18n="work_desc_p4">Les bâches publicitaires finissent souvent jetées. Ce projet propose de leur offrir une seconde vie en les transformant en mobilier.</p>
             </article>
 
-            <!-- FRAME 04: PROJECT-04 -->
-            <article class="project-card" id="project-04" tabindex="0" role="button" aria-label="04 — STRUCTURE GÉOMÉTRIQUE // PARIS">
-              <div class="project-frame" style="background-color: rgb(255, 12, 49);">
-                <div class="frame-illustration">
-                  <svg viewBox="0 0 400 520" preserveAspectRatio="xMinYMid meet" fill="none" stroke="rgb(155, 4, 25)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 32.07 32.00 L 32.00 64.75 L 331.06 145.27 C 331.06 145.27 337.31 147.64 337.53 153.44 C 337.75 159.23 337.53 189.94 337.53 189.94 L 58.32 474.28 C 56.29 476.35 55.08 479.15 55.25 482.04 C 55.41 484.75 56.65 487.49 60.96 487.60 C 69.59 487.81 87.25 487.60 87.25 487.60 C 87.25 487.60 88.92 487.34 91.97 484.36 C 95.02 481.39 323.86 248.32 323.86 248.32 C 323.86 248.32 333.52 239.44 337.39 252.61 C 341.26 265.77 337.63 482.26 337.63 482.26 C 337.63 482.26 337.64 488.57 343.44 488.57 L 362.58 488.57 C 362.58 488.57 368.78 487.36 368.78 481.45 C 368.78 475.55 368.45 121.48 368.45 121.48 C 368.45 121.48 368.82 116.28 362.12 114.44 C 355.43 112.61 32.07 32.00 32.07 32.00 Z M 359.90 221.84 C 359.90 225.03 357.30 227.62 354.09 227.62 C 350.88 227.62 348.27 225.03 348.27 221.84 C 348.27 218.64 350.88 216.05 354.09 216.05 C 357.30 216.05 359.90 218.64 359.90 221.84 Z M 39.60 48.38 C 39.69 58.71 42.19 157.46 125.01 216.05 C 190.94 262.69 281.15 265.05 354.09 221.84" />
-                </svg>
-                </div>
-                <!-- LISERET / CARTOUCHE AU SURVOL (PUR FLOU SANS COULEUR OPAQUE) -->
-                <div class="mosaic-cartouche">
-                  <div class="mosaic-cartouche-tag" data-i18n="card4_tag">04 —</div>
-                  <h3 class="mosaic-cartouche-title" data-i18n="card4_title">* SATSU CHAIR *</h3>
-                  <div class="mosaic-cartouche-meta">
-                    <span data-i18n="card4_meta">ANCRAGE MONOPHONIQUE</span>
-                    <span>*</span>
-                    <span>IMPERIAL RED</span>
-                  </div>
+            <article class="project-card" id="project-06" data-project-id="project-06" tabindex="0" role="button" aria-label="LEO-11 (20/10/26)">
+              <div class="work-card-head">
+                <h2 class="work-card-title">LEO-11</h2>
+                <span class="work-card-date"><span>20/10</span><span>26</span></span>
+              </div>
+              <div class="work-card-media">
+                <img class="work-card-photo" src="images/work/leo11.webp" alt="LEO-11 — Luminaire" width="500" height="600" decoding="async" loading="eager">
+                <div class="work-card-wash" aria-hidden="true"></div>
+                <div class="work-card-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 186 519" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#77d400" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 117.27 370.92 L 96.49 370.92 L 96.49 262.72 L 117.27 262.72 Z M 117.27 483.42 L 96.49 483.42 L 96.49 374.50 L 117.27 374.50 Z M 88.61 370.92 L 67.83 370.92 L 67.83 262.72 L 88.61 262.72 Z M 88.61 483.42 L 67.83 483.42 L 67.83 374.50 L 88.61 374.50 Z M 32.00 32.72 L 32.00 259.86 C 39.24 262.47, 49.06 262.95, 59.95 262.72 L 59.95 486.28 C 81.44 486.52, 102.94 486.76, 124.43 487.00 C 124.67 412.25, 124.91 337.48, 125.15 262.72 C 135.51 262.75, 145.56 261.51, 153.09 260.58 C 153.33 184.39, 153.57 108.18, 153.81 32.00 C 113.21 32.24, 72.60 32.48, 32.00 32.72 Z M 59.94 262.72 L 59.94 32.16 M 125.15 262.72 L 126.12 32.16 M 153.81 147.44 L 32.00 147.44 M 92.59 261.20 L 92.91 32.00" /></svg>
                 </div>
               </div>
-              <div class="project-side-desc">
-                <p data-i18n="card4_desc">Structure géométrique minimale et assise en tension textile. Équilibre architectural.</p>
-              </div>
+              <p class="work-card-desc" data-i18n="work_desc_p6">Ce projet de luminaire explore le réemploi industriel en transformant des chutes de rails de câblage électrique en une structure au design brut.</p>
             </article>
 
-            <!-- FRAME 05: PROJECT-05 -->
-            <article class="project-card" id="project-05" tabindex="0" role="button" aria-label="05 — ENCEINTE STÉRÉO // DESIGN PRODUIT">
-              <div class="project-frame" style="background-color: rgb(3, 129, 237);">
-                <div class="frame-illustration">
-                  <svg viewBox="0 0 490 526" preserveAspectRatio="xMinYMid meet" fill="none" stroke="rgb(0, 68, 160)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 275.69 94.02 C 347.60 92.58 402.78 77.44 432.50 128.92 C 439.57 141.16 443.14 161.03 438.86 177.78 C 424.12 235.44 364.60 243.39 300.06 252.56 L 300.06 253.56 C 347.76 253.77 397.09 258.56 427.21 275.50 C 433.91 310.73 440.63 345.96 447.34 381.19 C 451.08 397.25 458.01 416.88 453.69 434.04 C 418.01 459.32 365.74 415.55 332.90 415.09 C 333.63 440.16 341.09 469.20 335.02 492.87 C 327.96 493.53 320.89 494.20 313.83 494.86 C 304.06 482.24 293.95 469.01 285.22 454.98 C 273.89 436.77 266.46 410.72 249.19 398.14 C 237.89 405.12 226.59 412.10 215.29 419.08 C 206.11 419.41 196.92 419.75 187.74 420.08 C 165.14 430.38 142.53 440.69 119.93 450.99 C 100.54 458.94 77.68 473.30 49.99 466.94 C 32.00 445.20 57.69 359.46 64.83 329.34 C 67.54 317.91 66.56 293.37 75.42 287.46 C 77.19 287.13 78.96 286.80 80.72 286.47 C 84.54 255.03 189.70 253.22 232.24 253.56 L 232.24 245.58 C 227.30 241.60 222.35 237.61 217.41 233.62 C 200.24 238.58 137.11 253.05 117.81 249.57 C 77.21 242.26 40.93 196.92 56.35 144.88 C 74.56 83.41 150.41 86.35 231.18 87.04 C 230.03 64.28 231.69 32.00 256.61 39.18 C 278.99 42.24 276.55 70.09 275.69 94.02 Z" />
-                </svg>
-                </div>
-                <!-- LISERET / CARTOUCHE AU SURVOL (PUR FLOU SANS COULEUR OPAQUE) -->
-                <div class="mosaic-cartouche">
-                  <div class="mosaic-cartouche-tag" data-i18n="card5_tag">05 —</div>
-                  <h3 class="mosaic-cartouche-title" data-i18n="card5_title">* DAA-DAA *</h3>
-                  <div class="mosaic-cartouche-meta">
-                    <span data-i18n="card5_meta">STÉRÉO BI-AMPLIFIÉE</span>
-                    <span>*</span>
-                    <span>ALUMINIUM BROSSÉ &amp; BLUE COLOR</span>
-                  </div>
+            <article class="project-card" id="project-01" data-project-id="project-01" tabindex="0" role="button" aria-label="FOG CHAIR (15/04/26)">
+              <div class="work-card-head">
+                <h2 class="work-card-title">FOG CHAIR</h2>
+                <span class="work-card-date"><span>15/04</span><span>26</span></span>
+              </div>
+              <div class="work-card-media">
+                <img class="work-card-photo" src="images/work/fogchair.webp" alt="FOG CHAIR — Mobilier modulable" width="500" height="600" decoding="async" loading="eager">
+                <div class="work-card-wash" aria-hidden="true"></div>
+                <div class="work-card-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 506 517" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#ff4400" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 151.00 32.00 C 168.74 34.35 171.72 43.44 176.99 58.27 C 193.84 58.07 236.61 56.30 247.31 60.29 C 271.27 69.22 270.11 95.85 252.41 110.29 L 252.41 110.80 C 268.42 112.68 285.53 128.09 276.87 148.68 C 274.45 154.42 268.24 159.01 264.13 163.33 C 280.06 165.65 297.68 178.89 289.61 200.71 C 287.63 206.04 282.24 209.67 278.91 213.84 L 278.91 214.35 C 289.45 214.11 298.81 209.55 308.97 211.82 C 313.73 214.18 318.49 216.54 323.24 218.89 C 330.37 218.05 337.51 217.21 344.64 216.37 C 352.88 217.96 357.65 222.42 363.50 224.96 C 369.18 227.42 382.82 220.66 391.01 222.43 C 399.84 224.34 407.41 229.73 411.91 236.07 C 413.10 238.26 414.28 240.44 415.47 242.63 C 421.97 247.99 428.84 251.98 432.80 259.81 C 443.80 281.55 445.21 311.98 453.18 338.10 C 458.11 357.12 463.03 376.15 467.96 395.18 C 469.74 401.56 474.09 409.63 472.55 418.42 C 471.11 426.60 466.96 433.05 461.34 437.10 C 447.40 447.16 426.75 438.91 421.08 425.99 C 409.36 380.20 397.64 334.39 385.92 288.60 C 381.04 287.54 376.95 286.09 370.12 286.07 C 362.14 309.19 335.13 299.60 314.58 296.18 C 314.41 296.51 314.24 296.85 314.07 297.19 C 326.13 345.84 338.19 394.51 350.25 443.17 C 355.25 462.73 340.31 477.79 326.81 481.05 C 308.08 485.57 297.93 470.06 293.18 459.33 C 288.18 448.05 286.52 430.77 282.98 416.90 C 275.00 383.56 267.02 350.22 259.03 316.89 L 258.52 316.89 L 258.01 316.89 C 255.81 325.30 253.60 333.72 251.39 342.14 C 247.16 357.09 246.30 379.69 222.34 374.98 C 194.83 369.56 206.66 332.43 213.68 311.83 C 209.26 307.96 198.23 303.14 192.79 299.21 C 175.88 304.69 164.20 298.51 153.55 290.62 C 145.68 292.40 146.33 310.68 144.38 318.40 C 137.90 344.02 136.84 411.31 100.05 400.23 C 79.22 393.96 82.94 370.54 87.81 349.72 C 92.74 324.80 97.67 299.88 102.59 274.96 C 104.54 265.46 103.52 256.94 107.69 249.71 C 111.94 242.34 118.54 239.41 124.00 233.54 C 105.19 234.71 86.19 237.72 76.61 224.45 C 65.47 209.03 70.67 183.15 87.31 176.97 C 87.14 176.63 86.97 176.29 86.80 175.96 C 65.14 176.08 51.05 153.43 59.79 132.52 C 62.34 126.40 68.03 122.22 73.04 118.38 L 73.04 117.87 C 44.76 112.41 32.00 75.54 58.26 60.79 C 74.30 51.78 106.07 60.36 128.58 57.76 C 125.75 40.50 139.19 37.11 151.00 32.00 Z" /></svg>
                 </div>
               </div>
-              <div class="project-side-desc">
-                <p data-i18n="card5_desc">Système stéréophonique sculptural à cylindres découplés en aluminium brossé et uréthane bleu cobalt.</p>
-              </div>
+              <p class="work-card-desc" data-i18n="work_desc_p1">Comment réintégrer le jeu dans notre quotidien grâce au mobilier modulable ?</p>
             </article>
 
-            <!-- FRAME 06: PROJECT-06 -->
-            <article class="project-card" id="project-06" tabindex="0" role="button" aria-label="06 — LUMINAIRE // STUDIO PARIS">
-              <div class="project-frame" style="background-color: rgb(206, 249, 50);">
-                <div class="frame-illustration">
-                  <svg viewBox="0 0 186 519" preserveAspectRatio="xMinYMid meet" fill="none" stroke="rgb(105, 135, 12)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 117.27 370.92 L 96.49 370.92 L 96.49 262.72 L 117.27 262.72 Z M 117.27 483.42 L 96.49 483.42 L 96.49 374.50 L 117.27 374.50 Z M 88.61 370.92 L 67.83 370.92 L 67.83 262.72 L 88.61 262.72 Z M 88.61 483.42 L 67.83 483.42 L 67.83 374.50 L 88.61 374.50 Z M 32.00 32.72 L 32.00 259.86 C 39.24 262.47, 49.06 262.95, 59.95 262.72 L 59.95 486.28 C 81.44 486.52, 102.94 486.76, 124.43 487.00 C 124.67 412.25, 124.91 337.48, 125.15 262.72 C 135.51 262.75, 145.56 261.51, 153.09 260.58 C 153.33 184.39, 153.57 108.18, 153.81 32.00 C 113.21 32.24, 72.60 32.48, 32.00 32.72 Z M 59.94 262.72 L 59.94 32.16 M 125.15 262.72 L 126.12 32.16 M 153.81 147.44 L 32.00 147.44 M 92.59 261.20 L 92.91 32.00" />
-                </svg>
-                </div>
-                <!-- LISERET / CARTOUCHE AU SURVOL (PUR FLOU SANS COULEUR OPAQUE) -->
-                <div class="mosaic-cartouche">
-                  <div class="mosaic-cartouche-tag" data-i18n="card6_tag">06 —</div>
-                  <h3 class="mosaic-cartouche-title" data-i18n="card6_title">* LEO-11 *</h3>
-                  <div class="mosaic-cartouche-meta">
-                    <span data-i18n="card6_meta">LUMINAIRE D'AMBIANCE</span>
-                    <span>*</span>
-                    <span>LIME COLOR</span>
-                  </div>
+            <article class="project-card" id="project-03" data-project-id="project-03" tabindex="0" role="button" aria-label="KOMPRESS (19/05/26)">
+              <div class="work-card-head">
+                <h2 class="work-card-title">KOMPRESS</h2>
+                <span class="work-card-date"><span>19/05</span><span>26</span></span>
+              </div>
+              <div class="work-card-media">
+                <img class="work-card-photo" src="images/work/kompress.webp" alt="KOMPRESS — Assise naturelle" width="500" height="600" decoding="async" loading="eager">
+                <div class="work-card-wash" aria-hidden="true"></div>
+                <div class="work-card-overlay" aria-hidden="true">
+                  <img src="images/work/kompress-symbole.webp" alt="" width="650" height="1140" decoding="async" loading="eager">
                 </div>
               </div>
-              <div class="project-side-desc">
-                <p data-i18n="card6_desc">Lampe d'ambiance sculpturale : tension entre ossature filaire en acier et diffusion graphique texturée.</p>
-              </div>
+              <p class="work-card-desc" data-i18n="work_desc_p3">Ce projet repense la conception de l'assise événementielle : un mobilier 100 % naturel, fabriqué sur place et conçu pour disparaître sans laisser de trace.</p>
             </article>
-
           </div>
           <div class="portfolio-mobile-desc" id="portfolio-mobile-desc" aria-live="polite" hidden style="display:none !important;visibility:hidden !important;">
             <p id="portfolio-mobile-desc-text"></p>
@@ -8074,8 +8687,8 @@
 
       <h1 class="tonaj-work-heading">WORK</h1>
 
-      <div class="tonaj-work-active-desc" id="tonaj-work-active-desc" aria-live="polite">
-        <p class="tonaj-work-active-desc-text" id="tonaj-work-active-desc-text">Comment réintégrer le jeu dans notre quotidien grâce au mobilier modulable ?</p>
+      <div class="tonaj-work-active-desc" id="tonaj-work-active-desc" aria-live="polite" hidden>
+        <p class="tonaj-work-active-desc-text" id="tonaj-work-active-desc-text"></p>
       </div>
 
       <div class="tonaj-home-lang" role="group" aria-label="Sélecteur de langue">
@@ -8084,6 +8697,28 @@
       </div>
 
       <div class="tonaj-home-city">LYON</div>
+      <script>
+        (function() {
+          window.randomizeWorkGridOverlays = function() {
+            var cards = document.querySelectorAll('#view-portfolio .frames-grid .project-card');
+            if (!cards || !cards.length) return;
+            var idx = [];
+            for (var i = 0; i < cards.length; i++) idx.push(i);
+            for (var i = idx.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = idx[i];
+              idx[i] = idx[j];
+              idx[j] = tmp;
+            }
+            var pick = new Set(idx.slice(0, Math.min(3, cards.length)));
+            for (var k = 0; k < cards.length; k++) {
+              cards[k].classList.toggle('is-illus-mode', pick.has(k));
+            }
+          };
+          window.__workGridBootRandomizedAt = Date.now();
+          window.randomizeWorkGridOverlays();
+        })();
+      </script>
     </main>
 
         
@@ -8092,6 +8727,7 @@
       <nav class="tonaj-home-nav proj-top-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work btn-back-portfolio" data-tonaj-nav="portfolio" data-target="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8185,6 +8821,7 @@
       <nav class="tonaj-home-nav proj-top-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work btn-back-portfolio" data-tonaj-nav="portfolio" data-target="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8276,6 +8913,7 @@
       <nav class="tonaj-home-nav proj-top-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work btn-back-portfolio" data-tonaj-nav="portfolio" data-target="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8349,6 +8987,7 @@
       <nav class="tonaj-home-nav proj-top-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work btn-back-portfolio" data-tonaj-nav="portfolio" data-target="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8464,6 +9103,7 @@
       <nav class="tonaj-home-nav proj-top-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work btn-back-portfolio" data-tonaj-nav="portfolio" data-target="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8573,6 +9213,7 @@
       <nav class="tonaj-home-nav proj-top-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work btn-back-portfolio" data-tonaj-nav="portfolio" data-target="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8671,6 +9312,7 @@
       <nav class="tonaj-home-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work" data-tonaj-nav="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about is-active" data-tonaj-nav="about" aria-current="page">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
       </nav>
@@ -8726,6 +9368,7 @@
       <nav class="tonaj-home-nav" aria-label="Navigation principale">
         <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
         <a href="#portfolio" class="tonaj-home-link link-work" data-tonaj-nav="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab" data-tonaj-nav="lab">LAB</a>
         <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
         <a href="#contact" class="tonaj-home-link link-contact is-active" data-tonaj-nav="contact" aria-current="page">CONTACT</a>
       </nav>
@@ -8797,6 +9440,187 @@
       <div class="tonaj-home-city">LYON</div>
     </section>
 
+    <!-- VIEW 4: LAB (ARCHIVE DE RECHERCHE & WORKSHOPS DÉROULANTE) -->
+    <section id="view-lab" class="view-panel tonaj-lab-view" aria-label="Laboratoire Morgan Janot">
+      <nav class="tonaj-home-nav" aria-label="Navigation principale">
+        <a href="#home" class="tonaj-home-link link-tonaj" data-tonaj-nav="home">TONAJ</a>
+        <a href="#portfolio" class="tonaj-home-link link-work" data-tonaj-nav="portfolio">WORK</a>
+        <a href="#lab" class="tonaj-home-link link-lab is-active" data-tonaj-nav="lab" aria-current="page">LAB</a>
+        <a href="#about" class="tonaj-home-link link-about" data-tonaj-nav="about">ABOUT</a>
+        <a href="#contact" class="tonaj-home-link link-contact" data-tonaj-nav="contact">CONTACT</a>
+      </nav>
+
+      <!-- FLUX DÉFILANT & SWIPABLE DES PROJETS LAB -->
+      <div class="tonaj-lab-scroll" id="tonaj-lab-scroll">
+        <div class="tonaj-lab-feed">
+
+          <!-- MILLÉSIME 2026 -->
+          <div class="tonaj-lab-year-heading" aria-label="Projets 2026">
+            <span class="tonaj-lab-year-num">2026</span>
+          </div>
+
+          <div class="tonaj-lab-group-table" role="list" aria-label="Projets Lab 2026">
+            <!-- 01. HAXE -->
+            <div class="tonaj-lab-row" role="button" tabindex="0" data-lab-project="haxe" aria-label="Ouvrir les photos du projet HAXE">
+              <div class="tonaj-lab-cell-left">
+                <div class="tonaj-lab-thumb-wrap">
+                  <img src="images/lab/haxe/07.webp" alt="HAXE" class="tonaj-lab-thumb" width="1080" height="1920" loading="eager" decoding="async">
+                </div>
+                <div class="tonaj-lab-date">
+                  <span class="tonaj-lab-date-dm">27/11</span>
+                  <span class="tonaj-lab-date-yr">26</span>
+                </div>
+              </div>
+              <div class="tonaj-lab-cell-right">
+                <div class="tonaj-lab-meta-col">
+                  <h3 class="tonaj-lab-title">HAXE</h3>
+                  <span class="tonaj-lab-cat">WORKSHOP</span>
+                </div>
+                <div class="tonaj-lab-desc-col">
+                  <p class="tonaj-lab-desc" data-i18n="lab_desc_haxe">Workshop explorant les systèmes de rotation. Conception d'une maquette de chaise pliante articulée autour d'un mécanisme pivotant.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02. RADIUS -->
+            <div class="tonaj-lab-row" role="button" tabindex="0" data-lab-project="radius" aria-label="Ouvrir les photos du projet RADIUS">
+              <div class="tonaj-lab-cell-left">
+                <div class="tonaj-lab-thumb-wrap">
+                  <img src="images/lab/radius/02.webp" alt="RADIUS" class="tonaj-lab-thumb" width="1920" height="1080" loading="eager" decoding="async">
+                </div>
+                <div class="tonaj-lab-date">
+                  <span class="tonaj-lab-date-dm">06/11</span>
+                  <span class="tonaj-lab-date-yr">26</span>
+                </div>
+              </div>
+              <div class="tonaj-lab-cell-right">
+                <div class="tonaj-lab-meta-col">
+                  <h3 class="tonaj-lab-title">RADIUS</h3>
+                  <span class="tonaj-lab-cat">WORKSHOP</span>
+                </div>
+                <div class="tonaj-lab-desc-col">
+                  <p class="tonaj-lab-desc" data-i18n="lab_desc_radius">Workshop autour du carrelage en volume. Aménagement d'une salle de bain et création d'un carreau en relief capable de révéler les flux de chaleur.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03. SKALOSIA -->
+            <div class="tonaj-lab-row" role="button" tabindex="0" data-lab-project="skalosia" aria-label="Ouvrir les photos du projet SKALOSIA">
+              <div class="tonaj-lab-cell-left">
+                <div class="tonaj-lab-thumb-wrap">
+                  <img src="images/lab/skalosia/04.webp" alt="SKALOSIA" class="tonaj-lab-thumb" width="1920" height="1280" loading="eager" decoding="async">
+                </div>
+                <div class="tonaj-lab-date">
+                  <span class="tonaj-lab-date-dm">17/09</span>
+                  <span class="tonaj-lab-date-yr">26</span>
+                </div>
+              </div>
+              <div class="tonaj-lab-cell-right">
+                <div class="tonaj-lab-meta-col">
+                  <h3 class="tonaj-lab-title">SKALOSIA</h3>
+                  <span class="tonaj-lab-cat">WORKSHOP</span>
+                </div>
+                <div class="tonaj-lab-desc-col">
+                  <p class="tonaj-lab-desc" data-i18n="lab_desc_skalosia">Workshop dédié au réaménagement de la cour d'école. Réemploi d'éléments d'échafaudage pour concevoir une structure modulable et créer un espace convivial.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04. TNF SHOP -->
+            <div class="tonaj-lab-row" role="button" tabindex="0" data-lab-project="tnf-shop" aria-label="Ouvrir les photos du projet TNF SHOP">
+              <div class="tonaj-lab-cell-left">
+                <div class="tonaj-lab-thumb-wrap">
+                  <img src="images/lab/tnf-shop/thumb.webp" alt="TNF SHOP" class="tonaj-lab-thumb" width="600" height="600" loading="eager" decoding="async">
+                </div>
+                <div class="tonaj-lab-date">
+                  <span class="tonaj-lab-date-dm">15/01</span>
+                  <span class="tonaj-lab-date-yr">26</span>
+                </div>
+              </div>
+              <div class="tonaj-lab-cell-right">
+                <div class="tonaj-lab-meta-col">
+                  <h3 class="tonaj-lab-title">TNF SHOP</h3>
+                  <span class="tonaj-lab-cat">SPACE PROJECT</span>
+                </div>
+                <div class="tonaj-lab-desc-col">
+                  <p class="tonaj-lab-desc" data-i18n="lab_desc_tnf">Projet de design d'espace pour The North Face. Création d'un magasin laboratoire pensé pour permettre aux professionnels de tester leurs équipements en conditions réelles.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MILLÉSIME 2025 -->
+          <div class="tonaj-lab-year-heading tonaj-lab-year-heading--spaced" aria-label="Projets 2025">
+            <span class="tonaj-lab-year-num">2025</span>
+          </div>
+
+          <div class="tonaj-lab-group-table" role="list" aria-label="Projets Lab 2025">
+            <!-- 05. CHEETAH -->
+            <div class="tonaj-lab-row" role="button" tabindex="0" data-lab-project="cheetah" aria-label="Ouvrir les photos du projet CHEETAH">
+              <div class="tonaj-lab-cell-left">
+                <div class="tonaj-lab-thumb-wrap">
+                  <img src="images/lab/cheetah/02.webp" alt="CHEETAH" class="tonaj-lab-thumb" width="1920" height="1080" loading="lazy" decoding="async">
+                </div>
+                <div class="tonaj-lab-date">
+                  <span class="tonaj-lab-date-dm">23/10</span>
+                  <span class="tonaj-lab-date-yr">25</span>
+                </div>
+              </div>
+              <div class="tonaj-lab-cell-right">
+                <div class="tonaj-lab-meta-col">
+                  <h3 class="tonaj-lab-title">CHEETAH</h3>
+                  <span class="tonaj-lab-cat">MOBILITY PROJECT</span>
+                </div>
+                <div class="tonaj-lab-desc-col">
+                  <p class="tonaj-lab-desc" data-i18n="lab_desc_cheetah">Redesign d'un ancien véhicule. Réinterprétation d'un vieux prototype militaire Lamborghini adapté pour participer au Dakar électrique.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 06. H2 MOT -->
+            <div class="tonaj-lab-row" role="button" tabindex="0" data-lab-project="h2-mot" aria-label="Ouvrir les photos du projet H2 MOT">
+              <div class="tonaj-lab-cell-left">
+                <div class="tonaj-lab-thumb-wrap">
+                  <img src="images/lab/h2-mot/01.webp" alt="H2 MOT" class="tonaj-lab-thumb" width="1280" height="1920" loading="lazy" decoding="async">
+                </div>
+                <div class="tonaj-lab-date">
+                  <span class="tonaj-lab-date-dm">15/09</span>
+                  <span class="tonaj-lab-date-yr">25</span>
+                </div>
+              </div>
+              <div class="tonaj-lab-cell-right">
+                <div class="tonaj-lab-meta-col">
+                  <h3 class="tonaj-lab-title">H2 MOT</h3>
+                  <span class="tonaj-lab-cat">WORKSHOP</span>
+                </div>
+                <div class="tonaj-lab-desc-col">
+                  <p class="tonaj-lab-desc" data-i18n="lab_desc_h2mot">Workshop sur la création de jeux avec l'eau comme contrainte principale. Conception d'un jeu d'adresse et de précision où il faut faire deviner des mots le plus rapidement possible.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TITRE MONUMENTAL SERIF 'LAB' -->
+      <div class="tonaj-lab-giant-title-wrapper" aria-hidden="true">
+        <span class="tonaj-lab-giant-title">LAB</span>
+      </div>
+
+      <!-- SÉLECTEUR DE LANGUE & VILLE -->
+      <div class="tonaj-home-lang" role="group" aria-label="Sélecteur de langue">
+        <button type="button" class="tonaj-lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" class="tonaj-lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="tonaj-home-city">LYON</div>
+    </section>
+
+  </div>
+
+  <!-- GALERIE PHOTO SUPERPOSÉE POUR LAB (ARRIÈRE-PLAN EN FLOU DOUX & PHOTOS NETTES) -->
+  <div id="tonaj-lab-lightbox" class="tonaj-lab-lightbox" role="dialog" aria-modal="true" aria-label="Galerie photos du projet Lab" aria-hidden="true">
+    <div class="tonaj-lab-gallery-strip" id="tonaj-lab-gallery-strip"></div>
   </div>
 
   <!-- JAVASCRIPT: SÉLECTEUR ÉDITORIAL À 3 NIVEAUX (DRUM SELECTOR ENGINE) -->
@@ -8927,6 +9751,7 @@
 
       const panels = {
         portfolio: document.getElementById('view-portfolio'),
+        lab: document.getElementById('view-lab'),
         about: document.getElementById('view-about'),
         contact: document.getElementById('view-contact'),
         'project-01': document.getElementById('view-project-01'),
@@ -9005,7 +9830,7 @@
       // 0: PORTFOLIO  -> Haut: CONTACT,   Milieu: * PORTFOLIO *, Bas: ABOUT
       // 1: ABOUT      -> Haut: PORTFOLIO, Milieu: * ABOUT *,     Bas: CONTACT
       // 2: CONTACT    -> Haut: ABOUT,     Milieu: * CONTACT *,   Bas: PORTFOLIO
-      const cycle = ['portfolio', 'about', 'contact'];
+      const cycle = ['portfolio', 'lab', 'about', 'contact'];
       let activeIdx = 0;
       let committedIdx = 0;
       let isAnimating = false;
@@ -9249,11 +10074,6 @@
         workMorphRaf = requestAnimationFrame(function() {
           workMorphRaf = null;
 
-          // Roulement mécanique pur en arrivant sur la roulette projet
-          if (typeof playRouletteArrivalRoll === 'function') {
-            playRouletteArrivalRoll(0, -3.5);
-          }
-
           // Fondu doux sur le logo Tonaj + 3 points qui chargent
           if (tonajCenterBox) {
             tonajCenterBox.style.transition = 'opacity 400ms ease';
@@ -9264,23 +10084,19 @@
             tonajLoadingDots.style.opacity = '0';
           }
 
-          // Apparition en fondu centrée de la roulette qui roule et de l'interface WORK
-          portfolioSectionEl.style.transition = 'opacity 440ms ease 120ms';
+          // Apparition en fondu de la grille WORK et de l'interface
+          portfolioSectionEl.style.transition = 'opacity 420ms ease 100ms';
           portfolioSectionEl.style.opacity = '1';
 
           if (workHeadingEl) {
-            workHeadingEl.style.transition = 'opacity 400ms ease 180ms';
+            workHeadingEl.style.transition = 'opacity 400ms ease 160ms';
             workHeadingEl.style.opacity = '1';
-          }
-          if (workActiveDescEl) {
-            workActiveDescEl.style.transition = 'opacity 400ms ease 220ms';
-            workActiveDescEl.style.opacity = '1';
           }
 
           workMorphTimer = setTimeout(function() {
             stopHomeLoadingVisual();
             cancelWorkMorphTransition();
-          }, 640);
+          }, 620);
         });
       }
 
@@ -9400,7 +10216,7 @@
       function syncRootStateClasses() {
         const root = document.documentElement;
         if (!root || !pageBody) return;
-        const stateClasses = ['is-home-page', 'view-is-portfolio', 'view-is-about', 'view-is-contact', 'is-project-page'];
+        const stateClasses = ['is-home-page', 'view-is-portfolio', 'view-is-lab', 'view-is-about', 'view-is-contact', 'is-project-page'];
         stateClasses.forEach(function(cls) {
           root.classList.toggle(cls, pageBody.classList.contains(cls));
         });
@@ -9420,12 +10236,10 @@
         const isHome = (targetKey === 'home');
         const isProject = targetKey.startsWith('project-');
 
-        // Si on est déjà sur WORK et qu'on clique à nouveau sur WORK, relancer le roulement vers project-01
+        // Si on est déjà sur WORK et qu'on clique à nouveau sur WORK, relancer un nouveau tirage aléatoire 3/6
         if (wasPortfolioPage && targetKey === 'portfolio' && !pageBody.classList.contains('is-morphing-work')) {
-          if (typeof playRouletteArrivalRoll === 'function') {
-            playRouletteArrivalRoll(0);
-          } else if (typeof snapCarouselToIndex === 'function') {
-            snapCarouselToIndex(0);
+          if (typeof window.randomizeWorkGridOverlays === 'function') {
+            window.randomizeWorkGridOverlays();
           }
           return;
         }
@@ -9446,7 +10260,7 @@
           }
           playWorkToHomeMorph(function() {
             pageBody.classList.add('is-home-page');
-            pageBody.classList.remove('view-is-portfolio', 'view-is-about', 'view-is-contact', 'is-project-page', 'is-scrolled');
+            pageBody.classList.remove('view-is-portfolio', 'view-is-lab', 'view-is-about', 'view-is-contact', 'is-project-page', 'is-scrolled');
             syncRootStateClasses();
             document.querySelectorAll('.view-panel').forEach(function(p) {
               p.classList.remove('is-active');
@@ -9461,9 +10275,13 @@
           cancelWorkMorphTransition();
         }
 
+        if (typeof closeLabLightbox === 'function') {
+          closeLabLightbox();
+        }
+
         if (isHome) {
           pageBody.classList.add('is-home-page');
-          pageBody.classList.remove('view-is-portfolio', 'view-is-about', 'view-is-contact', 'is-project-page', 'is-scrolled');
+          pageBody.classList.remove('view-is-portfolio', 'view-is-lab', 'view-is-about', 'view-is-contact', 'is-project-page', 'is-scrolled');
           syncRootStateClasses();
           document.querySelectorAll('.view-panel').forEach(function(p) {
             p.classList.remove('is-active');
@@ -9494,8 +10312,14 @@
         }
 
         pageBody.classList.toggle('view-is-portfolio', targetKey === 'portfolio');
+        pageBody.classList.toggle('view-is-lab', targetKey === 'lab');
         pageBody.classList.toggle('view-is-about', targetKey === 'about');
         pageBody.classList.toggle('view-is-contact', targetKey === 'contact');
+
+        if (targetKey === 'lab') {
+          const labScroller = document.getElementById('tonaj-lab-scroll');
+          if (labScroller) labScroller.scrollTop = 0;
+        }
 
         // Synchroniser l'état actif et l'accessibilité sur toute la navigation principale
         document.querySelectorAll('.tonaj-home-nav .tonaj-home-link').forEach(function(link) {
@@ -9528,6 +10352,12 @@
         });
 
         const activePanel = panels[targetKey];
+        if (targetKey === 'portfolio') {
+          const msSinceBoot = window.__workGridBootRandomizedAt ? (Date.now() - window.__workGridBootRandomizedAt) : 9999;
+          if (msSinceBoot > 450 && typeof window.randomizeWorkGridOverlays === 'function') {
+            window.randomizeWorkGridOverlays();
+          }
+        }
         if (activePanel) {
           activePanel.style.display = 'block';
           activePanel.offsetHeight; // force reflow for smooth fade
@@ -9555,20 +10385,9 @@
           scrollToTopRoulette();
         }
 
-        // Lancer la chorégraphie de liaison vers WORK ou afficher directement le carrousel
-        if (targetKey === 'portfolio') {
-          if (typeof renderCarousel === 'function') {
-            renderCarousel();
-          }
-          if (animateHomeFadeToWork) {
-            playHomeToWorkMorph();
-          } else {
-            if (typeof playRouletteArrivalRoll === 'function') {
-              const returnIdx = wasProjectPage && currentActiveDescId ? CAROUSEL_PROJECT_IDS.indexOf(currentActiveDescId) : 0;
-              playRouletteArrivalRoll(returnIdx >= 0 ? returnIdx : 0);
-            }
-          }
-        } else {
+        if (targetKey === 'portfolio' && animateHomeFadeToWork) {
+          playHomeToWorkMorph();
+        } else if (targetKey !== 'portfolio') {
           if (typeof cancelArrivalRoll === 'function') {
             cancelArrivalRoll();
           }
@@ -9959,15 +10778,15 @@
       });
 
       // =========================================================================
-      // CARROUSEL ROULETTE INFINIE DES 6 PROJETS (PAGE WORK)
+      // GRILLE 6 PROJETS & MODE ALÉATOIRE 50/50 ILLUSTRATION OVERLAY (PAGE WORK)
       // =========================================================================
       const CAROUSEL_PROJECT_IDS = [
-        'project-01', // 0: Fog Chair (Orange)
-        'project-03', // 1: Fauteuil / Assise (Violet)
-        'project-04', // 2: Mobilier d'atelier (Rouge)
-        'project-06', // 3: Leo-11 (Lime)
-        'project-05', // 4: Étagères modulaires (Bleu)
-        'project-02'  // 5: Lampe Burma (Gris)
+        'project-02',
+        'project-05',
+        'project-04',
+        'project-06',
+        'project-01',
+        'project-03'
       ];
 
       const PROJECT_DESCRIPTIONS = {
@@ -9979,706 +10798,52 @@
         'project-06': "Lampe d'ambiance sculpturale : tension entre ossature filaire en acier et diffusion graphique texturée."
       };
 
-      const framesGrid = document.querySelector('.frames-grid');
+      const framesGrid = document.querySelector('#view-portfolio .frames-grid');
       const activeDescTextEl = document.getElementById('tonaj-work-active-desc-text');
       const mobileDescText = document.getElementById('portfolio-mobile-desc-text');
-      const mobileDescBox = document.getElementById('portfolio-mobile-desc');
+      let currentActiveDescId = 'project-02';
 
-      let carouselCards = [];
-      if (framesGrid) {
-        carouselCards = CAROUSEL_PROJECT_IDS.map(function(id) {
-          const el = document.getElementById(id);
-          if (el) {
-            el.setAttribute('data-project-id', id);
-            el.style.cursor = 'pointer';
-          }
-          return el;
-        }).filter(Boolean);
-      }
+      function bindWorkGridCards() {
+        if (!framesGrid) return;
+        const cards = Array.from(framesGrid.querySelectorAll('.project-card'));
+        cards.forEach(function(card) {
+          const pId = card.getAttribute('data-project-id') || card.id;
+          if (!pId) return;
+          card.style.cursor = 'pointer';
+          if (card._hasWorkCardListener) return;
+          card._hasWorkCardListener = true;
 
-      let carouselProgress = 0;
-      let carouselTargetProgress = 0;
-      let carouselVelocity = 0;
-      let isPhysicsRunning = false;
-      let physicsRaf = null;
-      let lastPhysicsTime = 0;
-      let physicsCallback = null;
-
-      let currentActiveDescId = 'project-01';
-      let descFadeTimer = null;
-      let suppressClickUntil = 0;
-
-      let isDragging = false;
-      let dragStartX = 0;
-      let dragStartY = 0;
-      let dragStartProgress = 0;
-      let dragTotalDistance = 0;
-      let pointerHistory = [];
-
-      function wrapDelta(diff, n) {
-        let d = ((diff % n) + n) % n;
-        if (d > n / 2) d -= n;
-        return d;
-      }
-
-      function getComputedCardSize() {
-        const firstCard = carouselCards[0];
-        if (firstCard && firstCard.offsetWidth > 0) {
-          return firstCard.offsetWidth;
-        }
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        if (vw <= 680) {
-          return Math.min(vw * 0.54, 220);
-        } else if (vw <= 960) {
-          const stageW = Math.min(vw * 0.78, (vh * 0.34) * 501 / 166);
-          return stageW * 166 / 501;
-        } else {
-          const stageW = Math.min(vw * 0.498, (vh * 0.285) * 501 / 166);
-          return stageW * 166 / 501;
-        }
-      }
-
-      function updateActiveDescription(projectId) {
-        if (projectId) currentActiveDescId = projectId;
-        const descText = PROJECT_DESCRIPTIONS[currentActiveDescId] || '';
-        if (activeDescTextEl) {
-          activeDescTextEl.classList.add('is-fading');
-          if (descFadeTimer) clearTimeout(descFadeTimer);
-          descFadeTimer = setTimeout(function() {
-            activeDescTextEl.textContent = descText;
-            activeDescTextEl.classList.remove('is-fading');
-          }, 140);
-        }
-        if (mobileDescText) {
-          mobileDescText.textContent = descText;
-        }
-      }
-
-      function hermite(p0, m0, p1, m1, t) {
-        const t2 = t * t;
-        const t3 = t2 * t;
-        return (2 * t3 - 3 * t2 + 1) * p0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * p1 + (t3 - t2) * m1;
-      }
-
-      function getCarouselDistFactor(absD) {
-        if (absD <= 1.0) {
-          return hermite(0.0, 0.78, 0.728, 0.48, absD);
-        } else if (absD <= 2.0) {
-          return hermite(0.728, 0.48, 1.110, 0.36, absD - 1.0);
-        } else {
-          return 1.110 + (absD - 2.0) * 0.36;
-        }
-      }
-
-      function getCarouselScale(absD) {
-        if (absD <= 1.0) {
-          return hermite(1.000, 0.0, 0.892, -0.095, absD);
-        } else if (absD <= 2.0) {
-          return hermite(0.892, -0.095, 0.804, -0.065, absD - 1.0);
-        } else {
-          return Math.max(0.70, 0.804 - (absD - 2.0) * 0.060);
-        }
-      }
-
-      function renderCarousel() {
-        if (!framesGrid || carouselCards.length === 0) return;
-
-        const cardSize = getComputedCardSize();
-        const N = CAROUSEL_PROJECT_IDS.length;
-
-        // Identifier le projet le plus proche du centre pour la description
-        if (!isArrivalRolling) {
-          const nearestNormalizedIdx = ((Math.round(carouselProgress) % N) + N) % N;
-          const nearestProjectId = CAROUSEL_PROJECT_IDS[nearestNormalizedIdx];
-          if (nearestProjectId !== currentActiveDescId) {
-            currentActiveDescId = nearestProjectId;
-            updateActiveDescription(nearestProjectId);
-          }
-        }
-
-        carouselCards.forEach(function(card, idx) {
-          // Distance circulaire signée continue d dans [-N/2, +N/2]
-          let d = wrapDelta(idx - carouselProgress, N);
-          const absD = Math.abs(d);
-          const sgn = d >= 0 ? 1 : -1;
-
-          // 1. Échelle progressive continue C1 (crête douce au centre)
-          const scale = getCarouselScale(absD);
-
-          // 2. Décalage horizontal continu C1 (tangente lisse)
-          const distFactor = getCarouselDistFactor(absD);
-          const translateX = sgn * distFactor * cardSize;
-
-          // 3. Empilement : la carte centrale trône au premier plan, les voisines s'insèrent derrière
-          const zIndex = Math.max(1, Math.round(100 - absD * 25));
-
-          // 4. Opacité progressive douce pour la sortie de champ
-          let opacity = 1.0;
-          if (absD > 2.0) {
-            const u = Math.max(0, Math.min(1, (2.85 - absD) / 0.85));
-            opacity = u * u * (3 - 2 * u); // smoothstep
-          }
-
-          // Application directe sans inclinaison 3D (carte parfaitement droite et plane)
-          card.style.zIndex = zIndex;
-          card.style.setProperty('--carousel-z', zIndex);
-          card.style.opacity = opacity.toFixed(3);
-          card.style.transform = 'translate3d(calc(-50% + ' + translateX.toFixed(2) + 'px), -50%, 0) scale(' + scale.toFixed(4) + ')';
-
-          if (opacity < 0.01) {
-            card.style.visibility = 'hidden';
-            card.style.pointerEvents = 'none';
-          } else {
-            card.style.visibility = 'visible';
-            card.style.pointerEvents = 'auto';
-          }
-
-          // 5. Cartouche dépoli visible exclusivement sur la carte centrale avec révélation continue
-          const cartouche = card.querySelector('.mosaic-cartouche');
-          if (cartouche) {
-            // Pendant le roulement d'arrivée sur WORK, ne révéler la cartouche que lorsque la carte cible s'approche de son arrêt
-            const isTargetSettling = (card.getAttribute('data-project-id') === currentActiveDescId) && Math.abs(wrapDelta(carouselProgress - carouselTargetProgress, N)) < 0.55;
-            const isCartoucheAllowed = !isArrivalRolling || isTargetSettling;
-            const cartU = isCartoucheAllowed ? Math.max(0, Math.min(1, (0.42 - absD) / 0.34)) : 0;
-            if (cartU > 0.002) {
-              const fade = cartU * cartU;
-              const transY = (1 - cartU) * 20;
-              cartouche.style.opacity = fade.toFixed(3);
-              cartouche.style.transform = 'translateY(' + transY.toFixed(1) + 'px)';
-              cartouche.style.pointerEvents = (cartU > 0.75) ? 'auto' : 'none';
-            } else {
-              cartouche.style.opacity = '0';
-              cartouche.style.transform = 'translateY(22px)';
-              cartouche.style.pointerEvents = 'none';
-            }
-          }
-
-          if (absD < 0.38) {
-            card.classList.add('is-carousel-center');
-            card.setAttribute('aria-current', 'true');
-          } else {
-            card.classList.remove('is-carousel-center');
-            card.classList.remove('is-active');
-            card.removeAttribute('aria-current');
-          }
-        });
-      }
-
-      // MOTEUR PHYSIQUE CRITIQUEMENT AMORTI (FLUIDITÉ NATURELLE SANS VIBRATION NI À-COUPS)
-      function startPhysics(callback) {
-        if (typeof callback === 'function') {
-          physicsCallback = callback;
-        }
-        if (!isPhysicsRunning) {
-          isPhysicsRunning = true;
-          lastPhysicsTime = performance.now();
-          physicsRaf = requestAnimationFrame(physicsStep);
-        }
-      }
-
-      function stopPhysics() {
-        if (physicsRaf) {
-          cancelAnimationFrame(physicsRaf);
-          physicsRaf = null;
-        }
-        isPhysicsRunning = false;
-        const cb = physicsCallback;
-        physicsCallback = null;
-        if (typeof cb === 'function') {
-          try { cb(); } catch (err) {}
-        }
-      }
-
-      function physicsStep(now) {
-        if (!isPhysicsRunning) return;
-
-        let dt = (now - lastPhysicsTime) / 1000;
-        lastPhysicsTime = now;
-
-        if (dt > 0.064) dt = 0.064;
-        if (dt <= 0) {
-          physicsRaf = requestAnimationFrame(physicsStep);
-          return;
-        }
-
-        const N = CAROUSEL_PROJECT_IDS.length;
-        // Ressort quasi-critique calibré : k = 54.0, c = 13.96 (réactivité vive et arrêt net)
-        const k = 54.0;
-        const c = 13.96;
-        const subSteps = 4;
-        const subDt = dt / subSteps;
-
-        for (let s = 0; s < subSteps; s++) {
-          const diff = wrapDelta(carouselTargetProgress - carouselProgress, N);
-          const springAcc = k * diff;
-          const dampAcc = -c * carouselVelocity;
-          const totalAcc = springAcc + dampAcc;
-
-          carouselVelocity += totalAcc * subDt;
-          carouselProgress += carouselVelocity * subDt;
-        }
-
-        const currentDiff = wrapDelta(carouselTargetProgress - carouselProgress, N);
-
-        // Seuil d'arrêt et de stabilisation nette (sous 0.35px)
-        if (Math.abs(currentDiff) < 0.0015 && Math.abs(carouselVelocity) < 0.02) {
-          carouselProgress = carouselTargetProgress;
-          carouselVelocity = 0;
-          carouselProgress = ((carouselProgress % N) + N) % N;
-          carouselTargetProgress = carouselProgress;
-          renderCarousel();
-          stopPhysics();
-          return;
-        }
-
-        renderCarousel();
-        physicsRaf = requestAnimationFrame(physicsStep);
-      }
-
-      function startCarouselAnimation(targetVal, duration, callback) {
-        cancelArrivalRoll();
-        stopPhysics();
-        if (typeof duration === 'number' && duration <= 0) {
-          carouselProgress = targetVal;
-          carouselTargetProgress = targetVal;
-          carouselVelocity = 0;
-          renderCarousel();
-          if (typeof callback === 'function') callback();
-          return;
-        }
-        carouselTargetProgress = targetVal;
-        startPhysics(callback);
-      }
-
-      function snapCarouselToIndex(targetIdx, duration, callback) {
-        const N = CAROUSEL_PROJECT_IDS.length;
-        const normTarget = ((targetIdx % N) + N) % N;
-        let d = wrapDelta(normTarget - carouselProgress, N);
-        startCarouselAnimation(carouselProgress + d, duration, callback);
-      }
-
-      function snapCarouselToProjectId(projectId, duration, callback) {
-        const idx = CAROUSEL_PROJECT_IDS.indexOf(projectId);
-        if (idx !== -1) {
-          snapCarouselToIndex(idx, duration, callback);
-        }
-      }
-
-      function snapToNearest() {
-        cancelArrivalRoll();
-        const nearest = Math.round(carouselProgress);
-        carouselTargetProgress = nearest;
-        startPhysics();
-      }
-
-      let isArrivalRolling = false;
-      let arrivalRollTimer = null;
-
-      function cancelArrivalRoll() {
-        if (arrivalRollTimer) {
-          clearTimeout(arrivalRollTimer);
-          arrivalRollTimer = null;
-        }
-        isArrivalRolling = false;
-      }
-
-      // ANIMATION DE ROULEMENT MÉCANIQUE À L'ARRIVÉE SUR LA PAGE WORK (ROULETTE PROJET)
-      function playRouletteArrivalRoll(targetIndex, customOffset) {
-        const N = CAROUSEL_PROJECT_IDS.length;
-        const target = (typeof targetIndex === 'number') ? targetIndex : 0;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          snapCarouselToIndex(target, 0);
-          return;
-        }
-        if (!framesGrid || N === 0) return;
-
-        // Attendre que les dimensions du layout soient calculées si premier chargement
-        if (framesGrid.offsetWidth <= 0) {
-          requestAnimationFrame(function() {
-            playRouletteArrivalRoll(targetIndex, customOffset);
-          });
-          return;
-        }
-
-        cancelArrivalRoll();
-        stopPhysics();
-
-        isArrivalRolling = true;
-
-        const normTarget = ((target % N) + N) % N;
-        const targetProjId = CAROUSEL_PROJECT_IDS[normTarget];
-
-        if (targetProjId) {
-          currentActiveDescId = targetProjId;
-          updateActiveDescription(targetProjId);
-        }
-
-        // Décalage initial calibré (-2.8 cartes) pour une vraie sensation de roulette mécanique qui tourne généreusement et s'arrête net
-        const offset = (typeof customOffset === 'number') ? customOffset : -2.8;
-
-        carouselProgress = normTarget + offset;
-        carouselTargetProgress = normTarget;
-        carouselVelocity = 1.4; // Élan initial vif pour impulser le roulement immédiatement sans latence
-
-        renderCarousel();
-        startPhysics(function() {
-          cancelArrivalRoll();
-        });
-
-        arrivalRollTimer = setTimeout(function() {
-          cancelArrivalRoll();
-        }, 1400);
-      }
-
-      // Exposer sur window pour l'interopérabilité et les tests automatisés
-      window.renderCarousel = renderCarousel;
-      window.snapCarouselToIndex = snapCarouselToIndex;
-      window.snapCarouselToProjectId = snapCarouselToProjectId;
-      window.playRouletteArrivalRoll = playRouletteArrivalRoll;
-      window.cancelArrivalRoll = cancelArrivalRoll;
-      window.setCarouselProgress = function(val) {
-        stopPhysics();
-        carouselProgress = val;
-        carouselTargetProgress = val;
-        carouselVelocity = 0;
-        renderCarousel();
-      };
-      window.getCarouselProgress = function() {
-        return carouselProgress;
-      };
-
-      // Gestion universelle des interactions sur les cartes (Souris Windows/Mac, Trackpad, Tactile & Clavier)
-      const DRAG_ACTIVATION_THRESHOLD_PX = 12;
-      let pointerDownCard = null;
-      let pointerDownTime = 0;
-      let lastCardActivationTime = 0;
-
-      function activateCarouselCard(card) {
-        if (!card) return;
-        const now = Date.now();
-        if (now - lastCardActivationTime < 80) return;
-        lastCardActivationTime = now;
-
-        const pId = card.getAttribute('data-project-id') || card.id;
-        if (!pId) return;
-
-        cancelArrivalRoll();
-
-        const cardIdx = CAROUSEL_PROJECT_IDS.indexOf(pId);
-        if (cardIdx === -1) return;
-
-        const N = CAROUSEL_PROJECT_IDS.length;
-        const d = wrapDelta(cardIdx - carouselProgress, N);
-
-        if (card.classList.contains('is-carousel-center') || Math.abs(d) < 0.45) {
-          clearHoverDescription();
-          if (typeof showProjectDetail === 'function') {
-            showProjectDetail(pId);
-          }
-        } else {
-          carouselTargetProgress = carouselProgress + d;
-          startPhysics();
-        }
-      }
-
-      carouselCards.forEach(function(card) {
-        card.addEventListener('click', function(e) {
-          if (Date.now() < suppressClickUntil) {
-            return;
-          }
-          e.stopPropagation();
-          pointerDownCard = null;
-          activateCarouselCard(card);
-        });
-
-        card.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.key === ' ') {
+          card.addEventListener('click', function(e) {
             e.preventDefault();
-            activateCarouselCard(card);
-          }
-        });
-
-        card.addEventListener('mouseenter', function() {
-          carouselCards.forEach(c => c.classList.remove('is-active'));
-          card.classList.add('is-active');
-        });
-
-        card.addEventListener('mouseleave', function() {
-          card.classList.remove('is-active');
-        });
-
-        card.addEventListener('focus', function() {
-          carouselCards.forEach(c => c.classList.remove('is-active'));
-          card.classList.add('is-active');
-        });
-
-        card.addEventListener('blur', function() {
-          card.classList.remove('is-active');
-        });
-      });
-
-      // Glisser-déposer tactile & souris : NE PAS appeler setPointerCapture avant un vrai glissement > 12px
-      // (sinon Chromium/Edge/Firefox sur Windows redirigent l'événement 'click' vers .frames-grid et bloquent le clic sur les projets)
-      if (framesGrid) {
-        let activePointerId = null;
-        let isActivelyDragging = false;
-        let dragAnchorX = 0;
-
-        framesGrid.addEventListener('dragstart', function(e) {
-          e.preventDefault();
-        });
-
-        // Filet de sécurité si le curseur quitte de 2px une carte entre pointerdown et click
-        framesGrid.addEventListener('click', function(e) {
-          if (Date.now() < suppressClickUntil) return;
-          const hitCard = (e.target && e.target.closest) ? e.target.closest('.project-card') : null;
-          const fallbackCard = hitCard || ((Date.now() - pointerDownTime < 450) ? pointerDownCard : null);
-          pointerDownCard = null;
-          if (fallbackCard) {
-            activateCarouselCard(fallbackCard);
-          }
-        });
-
-        framesGrid.addEventListener('pointerdown', function(e) {
-          if (!pageBody || !pageBody.classList.contains('view-is-portfolio') || pageBody.classList.contains('is-project-page') || pageBody.classList.contains('is-home-page')) {
-            return;
-          }
-          if (e.pointerType === 'mouse' && e.button !== 0) {
-            return;
-          }
-
-          cancelArrivalRoll();
-          stopPhysics();
-
-          isDragging = true;
-          isActivelyDragging = false;
-          activePointerId = e.pointerId;
-          dragStartX = e.clientX;
-          dragStartY = e.clientY;
-          dragAnchorX = e.clientX;
-          dragStartProgress = carouselProgress;
-          dragTotalDistance = 0;
-          carouselVelocity = 0;
-          pointerDownTime = Date.now();
-          pointerDownCard = (e.target && e.target.closest) ? e.target.closest('.project-card') : null;
-
-          const now = performance.now();
-          pointerHistory = [{ x: e.clientX, t: now }];
-        });
-
-        window.addEventListener('pointermove', function(e) {
-          if (!isDragging) return;
-          if (activePointerId !== null && e.pointerId !== activePointerId) return;
-          if (e.pointerType === 'mouse' && typeof e.buttons === 'number' && (e.buttons & 1) === 0) {
-            handlePointerEnd(e);
-            return;
-          }
-
-          const now = performance.now();
-          const dxFromStart = e.clientX - dragStartX;
-          const dyFromStart = e.clientY - dragStartY;
-          const movedDist = Math.hypot(dxFromStart, dyFromStart);
-          dragTotalDistance = Math.max(dragTotalDistance, movedDist);
-
-          if (!isActivelyDragging) {
-            if (dragTotalDistance <= DRAG_ACTIVATION_THRESHOLD_PX) {
-              return;
+            e.stopPropagation();
+            if (typeof showProjectDetail === 'function') {
+              showProjectDetail(pId);
             }
-            isActivelyDragging = true;
-            dragAnchorX = e.clientX;
-            dragStartProgress = carouselProgress;
-            pointerDownCard = null;
-            framesGrid.classList.add('is-dragging');
-            try {
-              framesGrid.setPointerCapture(e.pointerId);
-            } catch (err) {}
-          }
+          });
 
-          pointerHistory.push({ x: e.clientX, t: now });
-          while (pointerHistory.length > 1 && (now - pointerHistory[0].t) > 90) {
-            pointerHistory.shift();
-          }
-
-          const dx = e.clientX - dragAnchorX;
-          const cardSize = getComputedCardSize();
-          const stepSize = cardSize * 0.728; // Alignement physique 1:1 avec le pas de décalage inter-cartes
-          const progressDelta = -(dx / stepSize);
-
-          carouselProgress = dragStartProgress + progressDelta;
-          carouselTargetProgress = carouselProgress;
-          renderCarousel();
-        });
-
-        function handlePointerEnd(e) {
-          if (!isDragging) return;
-          if (e && activePointerId !== null && typeof e.pointerId === 'number' && e.pointerId !== activePointerId) return;
-
-          const wasRealDrag = isActivelyDragging;
-          isDragging = false;
-          isActivelyDragging = false;
-          activePointerId = null;
-          dragTotalDistance = 0;
-          framesGrid.classList.remove('is-dragging');
-
-          if (e && typeof e.pointerId === 'number') {
-            try {
-              if (framesGrid.hasPointerCapture(e.pointerId)) {
-                framesGrid.releasePointerCapture(e.pointerId);
+          card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              if (typeof showProjectDetail === 'function') {
+                showProjectDetail(pId);
               }
-            } catch (err) {}
-          }
-
-          if (!wasRealDrag) {
-            return;
-          }
-
-          suppressClickUntil = Date.now() + 200;
-
-          const now = performance.now();
-          if (e && typeof e.clientX === 'number') {
-            pointerHistory.push({ x: e.clientX, t: now });
-          }
-          while (pointerHistory.length > 1 && (now - pointerHistory[0].t) > 90) {
-            pointerHistory.shift();
-          }
-
-          let releaseVelocity = 0;
-          if (pointerHistory.length >= 2) {
-            const oldest = pointerHistory[0];
-            const newest = pointerHistory[pointerHistory.length - 1];
-            const dtMs = Math.max(1, newest.t - oldest.t);
-            const dxPx = newest.x - oldest.x;
-            const cardSize = getComputedCardSize();
-            const stepSize = cardSize * 0.728;
-            const vUnitsPerSec = -(dxPx / stepSize) / (dtMs / 1000);
-            releaseVelocity = Math.max(-18, Math.min(18, vUnitsPerSec));
-          }
-
-          carouselVelocity = releaseVelocity * 0.88;
-
-          const projectedTarget = carouselProgress + carouselVelocity * 0.22;
-          let targetSlot = Math.round(projectedTarget);
-
-          if (Math.abs(releaseVelocity) > 0.8 && targetSlot === Math.round(carouselProgress)) {
-            targetSlot = Math.round(carouselProgress) + (releaseVelocity > 0 ? 1 : -1);
-          }
-
-          carouselTargetProgress = targetSlot;
-          startPhysics();
-        }
-
-        window.addEventListener('pointerup', handlePointerEnd);
-        window.addEventListener('pointercancel', handlePointerEnd);
-        window.addEventListener('blur', function() {
-          if (isDragging) {
-            handlePointerEnd();
-          }
+            }
+          });
         });
       }
 
-      // Navigation fluide au trackpad et à la molette (toutes plateformes : Windows Edge/Firefox/Chrome, macOS, Linux)
-      const portfolioViewEl = document.getElementById('view-portfolio');
-      if (portfolioViewEl) {
-        let wheelDebounceTimer = null;
-        let wheelLastTime = 0;
-        let wheelVelocityAcc = 0;
+      bindWorkGridCards();
 
-        portfolioViewEl.addEventListener('wheel', function(e) {
-          if (!pageBody || !pageBody.classList.contains('view-is-portfolio') || pageBody.classList.contains('is-project-page') || pageBody.classList.contains('is-home-page')) {
-            return;
-          }
-          // Ne pas bloquer le zoom navigateur (Ctrl/Pinch + molette sur PC/Edge/Chrome/Firefox)
-          if (e.ctrlKey) {
-            return;
-          }
-
-          e.preventDefault();
-
-          cancelArrivalRoll();
-
-          const now = performance.now();
-          const dt = Math.max(1, now - wheelLastTime);
-          wheelLastTime = now;
-
-          // Normaliser deltaMode (Firefox Windows utilise deltaMode === 1 en lignes)
-          let scale = 1;
-          if (e.deltaMode === 1) scale = 36;
-          else if (e.deltaMode === 2) scale = window.innerHeight || 800;
-
-          const normX = e.deltaX * scale;
-          const normY = e.deltaY * scale;
-          const rawDelta = Math.abs(normX) > Math.abs(normY) ? normX : normY;
-
-          // Détection d'un cran discret de molette de souris (grand saut isolé)
-          if (Math.abs(rawDelta) >= 45 && dt > 75) {
-            stopPhysics();
-            const step = rawDelta > 0 ? 1 : -1;
-            carouselTargetProgress = Math.round(carouselTargetProgress) + step;
-            startPhysics();
-            return;
-          }
-
-          // Défilement continu au trackpad (smooth gesture)
-          stopPhysics();
-          const cardSize = getComputedCardSize();
-          const stepSize = cardSize * 0.728 * 1.3;
-
-          let clampedDelta = rawDelta;
-          if (Math.abs(clampedDelta) > 100) {
-            clampedDelta = Math.sign(clampedDelta) * (100 + Math.log10(Math.abs(clampedDelta) - 99) * 16);
-          }
-
-          const progressDelta = clampedDelta / stepSize;
-          carouselProgress += progressDelta;
-          carouselTargetProgress = carouselProgress;
-
-          const instantVelocity = (progressDelta / (dt / 1000));
-          wheelVelocityAcc = wheelVelocityAcc * 0.6 + instantVelocity * 0.4;
-          carouselVelocity = Math.max(-16, Math.min(16, wheelVelocityAcc));
-
-          renderCarousel();
-
-          if (wheelDebounceTimer) clearTimeout(wheelDebounceTimer);
-          wheelDebounceTimer = setTimeout(function() {
-            const projected = carouselProgress + carouselVelocity * 0.18;
-            carouselTargetProgress = Math.round(projected);
-            wheelVelocityAcc = 0;
-            startPhysics();
-          }, 70);
-        }, { passive: false });
+      if (typeof window.randomizeWorkGridOverlays === 'function') {
+        const msSinceBoot = window.__workGridBootRandomizedAt ? (Date.now() - window.__workGridBootRandomizedAt) : 9999;
+        if (msSinceBoot > 5000) {
+          window.randomizeWorkGridOverlays();
+        }
       }
 
-      // Navigation au clavier sur WORK (flèches gauche / droite fluides avec enchaînement)
-      window.addEventListener('keydown', function(e) {
-        if (!pageBody || pageBody.classList.contains('is-home-page') || pageBody.classList.contains('is-project-page')) return;
-        if (!pageBody.classList.contains('view-is-portfolio')) return;
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          cancelArrivalRoll();
-        }
-
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          carouselTargetProgress = Math.round(carouselTargetProgress) + 1;
-          startPhysics();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          carouselTargetProgress = Math.round(carouselTargetProgress) - 1;
-          startPhysics();
-        }
-      });
-
-      // Recalcul du carrousel au redimensionnement de la fenêtre
-      window.addEventListener('resize', function() {
-        if (pageBody && pageBody.classList.contains('view-is-portfolio')) {
-          renderCarousel();
-        }
-      });
-
-      // Rendu initial du carrousel
-      renderCarousel();
+      window.renderCarousel = function() {};
+      window.stopPhysics = function() {};
+      window.cancelArrivalRoll = function() {};
 
       // === SMART VIEW IMAGE PRELOADER START ===
       const prefetchedViews = new Set();
@@ -10843,6 +11008,19 @@
           about_passions_text: "Les jeux vidéo, les animes, le skate et la danse ne sont pas de simples passions ; ils constituent le socle de ma culture visuelle. Chacun de ces univers a profondément forgé ma vision du design et mon approche de la création.",
           about_info: "Informations",
           about_photo_alt: "Portrait de Morgan Janot",
+          lab_desc_haxe: "Workshop explorant les systèmes de rotation. Conception d'une maquette de chaise pliante articulée autour d'un mécanisme pivotant.",
+          lab_desc_radius: "Workshop autour du carrelage en volume. Aménagement d'une salle de bain et création d'un carreau en relief capable de révéler les flux de chaleur.",
+          lab_desc_skalosia: "Workshop dédié au réaménagement de la cour d'école. Réemploi d'éléments d'échafaudage pour concevoir une structure modulable et créer un espace convivial.",
+          lab_desc_tnf: "Projet de design d'espace pour The North Face. Création d'un magasin laboratoire pensé pour permettre aux professionnels de tester leurs équipements en conditions réelles.",
+          lab_desc_cheetah: "Redesign d'un ancien véhicule. Réinterprétation d'un vieux prototype militaire Lamborghini adapté pour participer au Dakar électrique.",
+          lab_desc_h2mot: "Workshop sur la création de jeux avec l'eau comme contrainte principale. Conception d'un jeu d'adresse et de précision où il faut faire deviner des mots le plus rapidement possible.",
+
+          work_desc_p1: "Comment réintégrer le jeu dans notre quotidien grâce au mobilier modulable ?",
+          work_desc_p2: "Inspiré du système USM Haller, ce projet transpose le principe de modularité au luminaire.",
+          work_desc_p3: "Ce projet repense la conception de l'assise événementielle : un mobilier 100 % naturel, fabriqué sur place et conçu pour disparaître sans laisser de trace.",
+          work_desc_p4: "Les bâches publicitaires finissent souvent jetées. Ce projet propose de leur offrir une seconde vie en les transformant en mobilier.",
+          work_desc_p5: "Née du brief silence, DADA DAA prend le contre-pied du sujet en proposant une enceinte. Le projet explore notre perception du silence.",
+          work_desc_p6: "Ce projet de luminaire explore le réemploi industriel en transformant des chutes de rails de câblage électrique en une structure au design brut.",
 
           desc_p1: "Comment réintégrer le jeu dans notre quotidien grâce au mobilier modulable ?",
           desc_p2: "Inspiré du système USM Haller, ce luminaire modulaire repose sur un connecteur à douze faces taraudées et un socle en réemploi.",
@@ -10970,6 +11148,19 @@
           about_passions_text: "Video games, anime, skateboarding, and dance are not mere pastimes; they form the foundation of my visual culture. Each of these worlds has deeply shaped my vision of design and my creative approach.",
           about_info: "Information",
           about_photo_alt: "Portrait of Morgan Janot",
+          lab_desc_haxe: "Workshop exploring rotation systems. Design of a folding chair scale model articulated around a pivoting mechanism.",
+          lab_desc_radius: "Workshop centered on sculpted volumetric tiles. Bathroom layout and creation of a relief tile capable of revealing heat flows.",
+          lab_desc_skalosia: "Workshop dedicated to redesigning a schoolyard. Reusing scaffolding elements to build a modular structure and create a welcoming space.",
+          lab_desc_tnf: "Spatial design project for The North Face. Creation of a laboratory retail store designed for professionals to test gear in real conditions.",
+          lab_desc_cheetah: "Redesign of a vintage vehicle. Reinterpretation of an old military Lamborghini prototype adapted to compete in the electric Dakar rally.",
+          lab_desc_h2mot: "Workshop on game design with water as the primary constraint. Creation of a game of skill and precision where players must guess words as fast as possible.",
+
+          work_desc_p1: "How can we reintroduce play into our daily lives through modular furniture?",
+          work_desc_p2: "Inspired by the USM Haller system, this project transposes modularity to lighting.",
+          work_desc_p3: "This project rethinks event seating: 100% natural furniture molded on site and designed to vanish without a trace.",
+          work_desc_p4: "Discarded advertising banners often go to waste. This project gives them a second life as minimalist furniture.",
+          work_desc_p5: "Born from the 'silence' brief, DADA DAA responds with a speaker that explores our relative perception of silence.",
+          work_desc_p6: "This lighting project repurposes electrical cable rail offcuts into a raw architectural fixture.",
 
           desc_p1: "How can we reintroduce play into our daily lives through modular furniture?",
           desc_p2: "Inspired by the USM Haller system, this modular lamp centers on a twelve-faced tapped hub and a salvaged base.",
@@ -11294,7 +11485,7 @@
 
       // EN-TÊTE FIXE AU DÉFILEMENT DE LA PAGE
       function handleScroll() {
-        if (pageBody && (pageBody.classList.contains('is-home-page') || (pageBody.classList.contains('view-is-portfolio') && !pageBody.classList.contains('is-project-page')))) {
+        if (pageBody && (pageBody.classList.contains('is-home-page') || pageBody.classList.contains('view-is-lab') || (pageBody.classList.contains('view-is-portfolio') && !pageBody.classList.contains('is-project-page')))) {
           pageBody.classList.remove('is-scrolled');
           return;
         }
@@ -11327,6 +11518,8 @@
         if (!targetRoute) {
           if (rawPath.endsWith('/portfolio') || rawPath.endsWith('/work')) {
             targetRoute = 'portfolio';
+          } else if (rawPath.endsWith('/lab')) {
+            targetRoute = 'lab';
           } else if (rawPath.endsWith('/about')) {
             targetRoute = 'about';
           } else if (rawPath.endsWith('/contact')) {
@@ -11550,6 +11743,213 @@
         applyTheme('dark');
       }
       syncYearWatermark();
+
+      // =========================================================================
+      // PAGE LAB : SWIPE VERTICAL FLUIDE & GALERIE PHOTOS NETTES SUR FOND FLOUTÉ
+      // =========================================================================
+      const LAB_GALLERIES = {
+        'haxe': [
+          { src: 'images/lab/haxe/06.webp', w: 1080, h: 1920, alt: 'HAXE — Chaise pliante assemblée' },
+          { src: 'images/lab/haxe/07.webp', w: 1080, h: 1920, alt: 'HAXE — Articulation centrale en disque' },
+          { src: 'images/lab/haxe/05.webp', w: 1080, h: 1920, alt: 'HAXE — Structure croisée en bois' },
+          { src: 'images/lab/haxe/01.webp', w: 1080, h: 1920, alt: 'HAXE — Test ergonomique assis' },
+          { src: 'images/lab/haxe/08.webp', w: 1170, h: 1560, alt: 'HAXE — Assemblage en atelier' },
+          { src: 'images/lab/haxe/04.webp', w: 1080, h: 1920, alt: 'HAXE — Usinage et vissage des montants' },
+          { src: 'images/lab/haxe/03.webp', w: 1080, h: 1920, alt: 'HAXE — Montage du pivot mécanique' },
+          { src: 'images/lab/haxe/02.webp', w: 1080, h: 1920, alt: 'HAXE — Découpe à la scie à ruban' }
+        ],
+        'radius': [
+          { src: 'images/lab/radius/02.webp', w: 1920, h: 1080, alt: 'RADIUS — Vue frontale carrelage thermochromique' },
+          { src: 'images/lab/radius/05.webp', w: 1920, h: 1080, alt: 'RADIUS — Détail rapproché du tracé thermique' },
+          { src: 'images/lab/radius/01.webp', w: 1080, h: 1920, alt: 'RADIUS — Prototypes de carreaux réactifs' },
+          { src: 'images/lab/radius/03.webp', w: 1920, h: 1080, alt: 'RADIUS — Vue perspective salle d’eau' },
+          { src: 'images/lab/radius/04.webp', w: 1920, h: 1080, alt: 'RADIUS — Modules de carreaux thermochromiques' }
+        ],
+        'skalosia': [
+          { src: 'images/lab/skalosia/04.webp', w: 1920, h: 1280, alt: 'SKALOSIA — Maquette structurelle vue plongeante' },
+          { src: 'images/lab/skalosia/01.webp', w: 1920, h: 1280, alt: 'SKALOSIA — Perspective d’ensemble de la trame' },
+          { src: 'images/lab/skalosia/03.webp', w: 1920, h: 1280, alt: 'SKALOSIA — Aménagement paysager et modules' },
+          { src: 'images/lab/skalosia/02.webp', w: 1920, h: 1280, alt: 'SKALOSIA — Élévation frontale de la maquette' }
+        ],
+        'tnf-shop': [
+          { src: 'images/lab/tnf-shop/01.webp', w: 1920, h: 1666, alt: 'TNF SHOP — Axonométrie générale du concept store' },
+          { src: 'images/lab/tnf-shop/07.webp', w: 1920, h: 1666, alt: 'TNF SHOP — Plan d’aménagement spatial' },
+          { src: 'images/lab/tnf-shop/04.webp', w: 1920, h: 1666, alt: 'TNF SHOP — Espace d’exposition et portants' },
+          { src: 'images/lab/tnf-shop/05.webp', w: 1920, h: 1666, alt: 'TNF SHOP — Cloisons translucides et circulation' },
+          { src: 'images/lab/tnf-shop/06.webp', w: 1920, h: 1650, alt: 'TNF SHOP — Comptoir et présentoir mural' },
+          { src: 'images/lab/tnf-shop/02.webp', w: 1920, h: 1666, alt: 'TNF SHOP — Espace lounge et mobilier sur mesure' },
+          { src: 'images/lab/tnf-shop/03.webp', w: 1920, h: 1666, alt: 'TNF SHOP — Zone bar minimaliste' }
+        ],
+        'cheetah': [
+          { src: 'images/lab/cheetah/02.webp', w: 1920, h: 1080, alt: 'CHEETAH — Vue trois-quarts avant' },
+          { src: 'images/lab/cheetah/05.webp', w: 1920, h: 1080, alt: 'CHEETAH — Profil latéral' },
+          { src: 'images/lab/cheetah/03.webp', w: 1920, h: 1080, alt: 'CHEETAH — Vue trois-quarts côté' },
+          { src: 'images/lab/cheetah/01.webp', w: 1920, h: 1080, alt: 'CHEETAH — Vue trois-quarts arrière' },
+          { src: 'images/lab/cheetah/04.webp', w: 1800, h: 764, alt: 'CHEETAH — Comparatif de gabarit' }
+        ],
+        'h2-mot': [
+          { src: 'images/lab/h2-mot/01.webp', w: 1280, h: 1920, alt: 'H2 MOT — Mallette fermée en bois et poignée orange' },
+          { src: 'images/lab/h2-mot/04.webp', w: 1280, h: 1920, alt: 'H2 MOT — Déploiement du plateau articulé' },
+          { src: 'images/lab/h2-mot/05.webp', w: 1280, h: 1920, alt: 'H2 MOT — Dispositif ouvert en situation' },
+          { src: 'images/lab/h2-mot/03.webp', w: 1920, h: 1280, alt: 'H2 MOT — Manipulation collective en extérieur' },
+          { src: 'images/lab/h2-mot/02.webp', w: 1280, h: 1920, alt: 'H2 MOT — Rangement interne de la mallette' },
+          { src: 'images/lab/h2-mot/06.webp', w: 1280, h: 1920, alt: 'H2 MOT — Détail typographique gravé A' },
+          { src: 'images/lab/h2-mot/07.webp', w: 1280, h: 1920, alt: 'H2 MOT — Détail des cases modulaires' }
+        ]
+      };
+
+      var labScrollEl = document.getElementById('tonaj-lab-scroll');
+      var labLightboxEl = document.getElementById('tonaj-lab-lightbox');
+      var labGalleryStripEl = document.getElementById('tonaj-lab-gallery-strip');
+      var labLightboxCloseTimer = null;
+      var labScrollMoved = false;
+
+      function closeLabLightbox() {
+        var lb = labLightboxEl || document.getElementById('tonaj-lab-lightbox');
+        var strip = labGalleryStripEl || document.getElementById('tonaj-lab-gallery-strip');
+        if (!lb || !lb.classList.contains('is-visible')) return;
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+        clearTimeout(labLightboxCloseTimer);
+        labLightboxCloseTimer = setTimeout(function() {
+          lb.classList.remove('is-visible');
+          if (strip) {
+            strip.innerHTML = '';
+          }
+        }, 230);
+      }
+
+      function openLabLightbox(projectSlug) {
+        const items = LAB_GALLERIES[projectSlug];
+        if (!items || !items.length || !labLightboxEl || !labGalleryStripEl) return;
+
+        clearTimeout(labLightboxCloseTimer);
+        labGalleryStripEl.innerHTML = '';
+        items.forEach(function(item) {
+          const img = document.createElement('img');
+          img.className = 'tonaj-lab-gallery-img';
+          img.src = item.src;
+          img.alt = item.alt;
+          img.width = item.w;
+          img.height = item.h;
+          img.loading = 'eager';
+          img.decoding = 'sync';
+          img.draggable = false;
+          labGalleryStripEl.appendChild(img);
+        });
+
+        labGalleryStripEl.scrollLeft = 0;
+        labLightboxEl.classList.add('is-visible');
+        labLightboxEl.setAttribute('aria-hidden', 'false');
+        void labLightboxEl.offsetHeight;
+        labLightboxEl.classList.add('is-open');
+      }
+
+      // Swipe / glisser-déposer vertical à la souris sur la liste LAB (en complément du tactile et de la molette)
+      if (labScrollEl) {
+        let isDraggingLab = false;
+        let startY = 0;
+        let startScrollTop = 0;
+
+        labScrollEl.addEventListener('mousedown', function(e) {
+          if (e.button !== 0) return;
+          isDraggingLab = true;
+          labScrollMoved = false;
+          startY = e.clientY;
+          startScrollTop = labScrollEl.scrollTop;
+        });
+
+        window.addEventListener('mousemove', function(e) {
+          if (!isDraggingLab) return;
+          const dy = e.clientY - startY;
+          if (Math.abs(dy) > 6) {
+            labScrollMoved = true;
+          }
+          if (labScrollMoved) {
+            labScrollEl.scrollTop = startScrollTop - dy;
+          }
+        });
+
+        window.addEventListener('mouseup', function() {
+          if (!isDraggingLab) return;
+          isDraggingLab = false;
+          setTimeout(function() { labScrollMoved = false; }, 40);
+        });
+      }
+
+      // Chaque rectangle entier est cliquable et ouvre la galerie superposée
+      document.querySelectorAll('.tonaj-lab-row[data-lab-project]').forEach(function(row) {
+        row.addEventListener('click', function(e) {
+          if (labScrollMoved) {
+            e.preventDefault();
+            return;
+          }
+          const slug = row.getAttribute('data-lab-project');
+          if (slug) openLabLightbox(slug);
+        });
+
+        row.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const slug = row.getAttribute('data-lab-project');
+            if (slug) openLabLightbox(slug);
+          }
+        });
+      });
+
+      // Navigation horizontale fluide dans le bandeau photo (molette, trackpad, glisser souris & swipe tactile)
+      if (labGalleryStripEl && labLightboxEl) {
+        let stripDragging = false;
+        let stripMoved = false;
+        let stripStartX = 0;
+        let stripStartScroll = 0;
+
+        labGalleryStripEl.addEventListener('wheel', function(e) {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            labGalleryStripEl.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+
+        labGalleryStripEl.addEventListener('mousedown', function(e) {
+          if (e.button !== 0) return;
+          stripDragging = true;
+          stripMoved = false;
+          stripStartX = e.clientX;
+          stripStartScroll = labGalleryStripEl.scrollLeft;
+        });
+
+        window.addEventListener('mousemove', function(e) {
+          if (!stripDragging) return;
+          const dx = e.clientX - stripStartX;
+          if (Math.abs(dx) > 6) {
+            stripMoved = true;
+          }
+          if (stripMoved) {
+            labGalleryStripEl.scrollLeft = stripStartScroll - dx;
+          }
+        });
+
+        window.addEventListener('mouseup', function() {
+          if (!stripDragging) return;
+          stripDragging = false;
+          setTimeout(function() { stripMoved = false; }, 50);
+        });
+
+        // Clic en dehors d'une photo (fond flou ou espace vide) -> ferme la galerie
+        labLightboxEl.addEventListener('click', function(e) {
+          if (stripMoved) return;
+          if (!e.target.closest('.tonaj-lab-gallery-img')) {
+            closeLabLightbox();
+          }
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && labLightboxEl.classList.contains('is-visible')) {
+            closeLabLightbox();
+          }
+        });
+      }
 
 
     })();

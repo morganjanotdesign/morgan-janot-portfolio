@@ -5736,11 +5736,6 @@
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #view-portfolio .project-card:hover .work-card-media,
-    #view-portfolio .project-card:focus-visible .work-card-media {
-      transform: translate3d(0, -2px, 0);
-    }
-
     #view-portfolio .work-card-photo {
       display: block;
       width: 100%;
@@ -5794,51 +5789,6 @@
       display: block;
     }
 
-    /* État aléatoire « illustration overlay » (3 projets sur 6) : flou plus transparent + symbole vif */
-    #view-portfolio .project-card.is-illus-mode .work-card-media {
-      background: #ececee;
-    }
-
-    #view-portfolio .project-card.is-illus-mode .work-card-photo {
-      filter: grayscale(85%) blur(2.6px) contrast(0.68) brightness(1.18);
-      opacity: 0.48;
-      transform: scale(1.04);
-    }
-
-    #view-portfolio .project-card.is-illus-mode .work-card-wash,
-    #view-portfolio .project-card.is-illus-mode .work-card-overlay {
-      opacity: 1;
-    }
-
-    /* Inversion au survol : non-flouté -> flouté + symbole / déjà flouté -> photo nette */
-    @media (hover: hover) {
-      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-media {
-        background: #ececee;
-      }
-
-      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-photo {
-        filter: grayscale(85%) blur(2.6px) contrast(0.68) brightness(1.18);
-        opacity: 0.48;
-        transform: scale(1.04);
-      }
-
-      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-wash,
-      #view-portfolio .project-card:not(.is-illus-mode):hover .work-card-overlay {
-        opacity: 1;
-      }
-
-      #view-portfolio .project-card.is-illus-mode:hover .work-card-photo {
-        filter: none;
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      #view-portfolio .project-card.is-illus-mode:hover .work-card-wash,
-      #view-portfolio .project-card.is-illus-mode:hover .work-card-overlay {
-        opacity: 0;
-      }
-    }
-
     #view-portfolio .work-card-desc {
       margin: clamp(6px, 1.1vh, 11px) 0 0 0;
       padding: 0;
@@ -5849,6 +5799,61 @@
       letter-spacing: -0.005em;
       color: #111111;
       text-align: left;
+    }
+
+    /* Desktop hover test : images nettes sans aucun texte au repos ; flou + symbole + titre/date/texte uniquement au survol de l'image */
+    @media (min-width: 961px) and (hover: hover) {
+      #view-portfolio .frames-grid .project-card,
+      #view-portfolio .frames-grid .project-card:hover {
+        cursor: default !important;
+      }
+
+      #view-portfolio .work-card-media {
+        cursor: pointer;
+      }
+
+      #view-portfolio .work-card-head,
+      #view-portfolio .work-card-desc {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #view-portfolio .work-card-head {
+        transform: translate3d(0, 4px, 0);
+      }
+
+      #view-portfolio .work-card-desc {
+        transform: translate3d(0, -4px, 0);
+      }
+
+      #view-portfolio .project-card:has(.work-card-media:hover) .work-card-media,
+      #view-portfolio .project-card:focus-visible .work-card-media {
+        background: #ececee;
+        transform: translate3d(0, -2px, 0);
+      }
+
+      #view-portfolio .project-card:has(.work-card-media:hover) .work-card-photo,
+      #view-portfolio .project-card:focus-visible .work-card-photo {
+        filter: grayscale(85%) blur(2.6px) contrast(0.68) brightness(1.18);
+        opacity: 0.48;
+        transform: scale(1.04);
+      }
+
+      #view-portfolio .project-card:has(.work-card-media:hover) .work-card-wash,
+      #view-portfolio .project-card:has(.work-card-media:hover) .work-card-overlay,
+      #view-portfolio .project-card:focus-visible .work-card-wash,
+      #view-portfolio .project-card:focus-visible .work-card-overlay {
+        opacity: 1;
+      }
+
+      #view-portfolio .project-card:has(.work-card-media:hover) .work-card-head,
+      #view-portfolio .project-card:has(.work-card-media:hover) .work-card-desc,
+      #view-portfolio .project-card:focus-visible .work-card-head,
+      #view-portfolio .project-card:focus-visible .work-card-desc {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     /* ==========================================================================
@@ -8702,17 +8707,8 @@
           window.randomizeWorkGridOverlays = function() {
             var cards = document.querySelectorAll('#view-portfolio .frames-grid .project-card');
             if (!cards || !cards.length) return;
-            var idx = [];
-            for (var i = 0; i < cards.length; i++) idx.push(i);
-            for (var i = idx.length - 1; i > 0; i--) {
-              var j = Math.floor(Math.random() * (i + 1));
-              var tmp = idx[i];
-              idx[i] = idx[j];
-              idx[j] = tmp;
-            }
-            var pick = new Set(idx.slice(0, Math.min(3, cards.length)));
             for (var k = 0; k < cards.length; k++) {
-              cards[k].classList.toggle('is-illus-mode', pick.has(k));
+              cards[k].classList.remove('is-illus-mode');
             }
           };
           window.__workGridBootRandomizedAt = Date.now();
